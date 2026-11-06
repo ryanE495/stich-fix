@@ -1,12 +1,11 @@
 ---
 /**
- * Scaffold for /upholstery/residential, /commercial and /trade: hero, what we
- * do, quote form. Copy is stubbed until it's written. These pages are noindex
- * and filtered out of the sitemap in astro.config.mjs; remove both once the
- * copy is in, and search for "TODO" to find every stub.
+ * The layout for /upholstery/residential, /commercial and /trade: hero, what we
+ * do, FAQ, quote form. The copy lives in each page file.
  */
 import InteriorsLayout from '../../layouts/InteriorsLayout.astro';
 import InteriorsPhoto from './InteriorsPhoto.astro';
+import InteriorsText from './InteriorsText.astro';
 import QuoteForm from './QuoteForm.astro';
 
 interface Props {
@@ -16,21 +15,60 @@ interface Props {
   current?: 'residential' | 'commercial';
   eyebrow: string;
   heading: string;
+  body: string;
+  buttonLabel: string;
   photo?: string | null;
   photoAlt: string;
+  /** The first "what we do" block, shown large. */
+  list: { heading: string; items: string[]; note?: string };
+  sections: { heading: string; body: string }[];
+  faqs: { question: string; answer: string }[];
+  defaultProjectType?: 'Restaurant or bar' | 'Designer or trade';
 }
 
-const { metaTitle, metaDescription, canonicalPath, current, eyebrow, heading, photo, photoAlt } = Astro.props;
+const {
+  metaTitle,
+  metaDescription,
+  canonicalPath,
+  current,
+  eyebrow,
+  heading,
+  body,
+  buttonLabel,
+  photo,
+  photoAlt,
+  list,
+  sections,
+  faqs,
+  defaultProjectType,
+} = Astro.props;
+
+const isUnfinished = (text: string) => /\[[^\]]+\]/.test(text);
+
+// An answer still holding a [PLACEHOLDER] stays out of the schema, so search
+// engines never read it as the answer. It joins automatically once it's filled.
+const answered = faqs.filter((faq) => !isUnfinished(faq.answer));
+const jsonLd = answered.length
+  ? {
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: answered.map((faq) => ({
+        '@type': 'Question',
+        name: faq.question,
+        acceptedAnswer: { '@type': 'Answer', text: faq.answer },
+      })),
+    }
+  : undefined;
 ---
 
-<InteriorsLayout title={metaTitle} description={metaDescription} canonicalPath={canonicalPath} current={current} noindex>
+<InteriorsLayout title={metaTitle} description={metaDescription} canonicalPath={canonicalPath} current={current} jsonLd={jsonLd}>
   <section class="si-section si-dark">
     <div class="si-wrap sub-hero">
       <div>
         <p class="si-eyebrow">{eyebrow}</p>
         <h1>{heading}</h1>
-        <p class="si-todo sub-stub">TODO: hero copy</p>
-        <a class="si-btn si-btn-brass sub-cta" href="#quote">Book a consultation</a>
+        <p class="si-lead sub-body">{body}</p>
+        <a class="si-btn si-btn-brass sub-cta" href="#quote">{buttonLabel}</a>
       </div>
       <figure class="si-frame sub-photo">
         <InteriorsPhoto src={photo} alt={photoAlt} label={heading} loading="eager" sizes="(max-width: 900px) 100vw, 572px" />
@@ -41,22 +79,78 @@ const { metaTitle, metaDescription, canonicalPath, current, eyebrow, heading, ph
   <section class="si-section si-light">
     <div class="si-wrap">
       <p class="si-eyebrow">What we do</p>
-      <h2>TODO: section heading</h2>
-      <p class="si-todo sub-stub">TODO: what we do on this page</p>
+      <div class="list-block">
+        <h2>{list.heading}</h2>
+        <div>
+          <ul class="sub-list">
+            {list.items.map((item) => <li>{item}</li>)}
+          </ul>
+          {list.note && <p class="list-note">{list.note}</p>}
+        </div>
+      </div>
+      <div class="sub-sections">
+        {sections.map((section) => (
+          <div class="sub-section">
+            <h2>{section.heading}</h2>
+            <p><InteriorsText text={section.body} /></p>
+          </div>
+        ))}
+      </div>
     </div>
   </section>
 
-  <QuoteForm />
+  <section class="si-section si-alt">
+    <div class="si-wrap faq-block">
+      <h2>FAQ</h2>
+      <div class="faqs">
+        {faqs.map((faq) => (
+          <details open={isUnfinished(faq.answer)}>
+            <summary>{faq.question}</summary>
+            <p><InteriorsText text={faq.answer} /></p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <QuoteForm defaultProjectType={defaultProjectType} />
 </InteriorsLayout>
 
 <style>
   .sub-hero { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
-  .sub-stub { margin-top: 24px; }
-  .sub-cta { margin-top: 28px; }
-  .sub-photo { height: 440px; }
-  .sub-photo :global(img) { object-position: 50% 65%; }
+  .sub-body { margin-top: 24px; }
+  .sub-cta { margin-top: 32px; }
+  .sub-photo { height: 480px; }
+  .sub-photo :global(img) { object-position: 50% 62%; }
+
+  .list-block { display: grid; grid-template-columns: 1fr 1.1fr; gap: 24px 64px; align-items: start; }
+  .sub-list { margin: 0; padding: 0; list-style: none; }
+  .sub-list li { padding: 14px 0; border-top: 1px solid var(--si-placeholder); font-size: 18px; }
+  .sub-list li:last-child { border-bottom: 1px solid var(--si-placeholder); }
+  .list-note { margin-top: 20px; color: var(--si-on-light-muted); }
+
+  .sub-sections {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 44px 48px;
+    margin-top: clamp(56px, 7vw, 88px);
+  }
+  .sub-section h2 { font-size: clamp(30px, 3vw, 38px); line-height: 1.05; margin-bottom: 14px; }
+  .sub-section p { color: var(--si-on-light-muted); }
+
+  .faq-block { display: grid; grid-template-columns: 1fr 2.2fr; gap: 24px 64px; align-items: start; }
+  details { border-top: 1px solid #CFC5B5; }
+  details:last-child { border-bottom: 1px solid #CFC5B5; }
+  summary { min-height: 44px; padding: 16px 0; font-size: 18px; font-weight: 600; cursor: pointer; }
+  summary:hover { color: var(--si-brass-text); }
+  details p { padding: 0 0 20px; color: var(--si-on-light-muted); }
+
   @media (max-width: 900px) {
     .sub-hero { grid-template-columns: 1fr; gap: 40px; }
     .sub-photo { height: auto; aspect-ratio: 4 / 3; }
+    .list-block, .faq-block { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 480px) {
+    .sub-cta { width: 100%; }
   }
 </style>

@@ -6,11 +6,48 @@ const { chair } = await fetchInteriorsJobs();
 ---
 
 <InteriorsSubPage
-  metaTitle="Upholstery for Designers & Trade | Western Slope | Stitchworks Interiors"
-  metaDescription="Send the drawings and fabric callouts. Upholstery sourced to spec or with offered equivalents, and stitch samples for client sign-off, on Colorado's Western Slope."
+  metaTitle="Upholstery for Designers & the Trade | Western Slope Colorado | Stitchworks Interiors"
+  metaDescription="Upholstery fabrication for interior designers, builders and millwork shops on Colorado's Western Slope. Build to spec, COM welcome, stitch samples for client sign-off."
   canonicalPath="/upholstery/trade/"
   eyebrow="Designers & trade"
-  heading="Upholstery for designers & trade"
+  heading="For designers & the trade"
+  body="Send the drawings and the material callouts. We'll build to spec, source what you specified or offer equivalents, and get you samples your client can sign off on."
+  buttonLabel="Send a project"
   photo={chair?.after}
   photoAlt={INTERIORS_ALT.chair}
+  defaultProjectType="Designer or trade"
+  list={{
+    heading: 'How we work with the trade',
+    items: [
+      'Build to drawings and spec sheets',
+      "COM welcome, customer's own material",
+      'Fabric and leather sourcing to spec, or equivalents',
+      'Stitch and seam samples for client approval',
+      'Written quotes and timelines you can put in front of a client',
+    ],
+  }}
+  sections={[
+    {
+      heading: 'Who we work with',
+      body: 'Interior designers, builders, millwork and cabinet shops, and property managers across the Western Slope.',
+    },
+    {
+      heading: 'Straight answers up front',
+      body: "If something in the spec won't hold up or can't be done in the timeline, you'll hear it before the quote, not after the install.",
+    },
+  ]}
+  faqs={[
+    {
+      question: 'Do you offer trade pricing?',
+      answer: '[YOUR ANSWER]',
+    },
+    {
+      question: 'What do you need to quote?',
+      answer: 'Drawings or photos, dimensions, material callouts, and your timeline.',
+    },
+    {
+      question: 'How far out are you booking?',
+      answer: '[YOUR CURRENT LEAD TIME]',
+    },
+  ]}
 />

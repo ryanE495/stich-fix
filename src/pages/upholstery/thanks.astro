@@ -1,0 +1,30 @@
+---
+import InteriorsLayout from '../../layouts/InteriorsLayout.astro';
+import { site } from '../../config/site';
+---
+
+<InteriorsLayout
+  title="Thanks | Stitchworks Interiors"
+  description="We've got your project details and will call you to talk materials and set up samples."
+  canonicalPath="/upholstery/thanks/"
+  quoteHref="/upholstery/#quote"
+  noindex
+>
+  <section class="si-section si-dark thanks">
+    <div class="si-wrap">
+      <p class="si-eyebrow">Request received</p>
+      <h1>Thanks. We've got it.</h1>
+      <p class="si-lead thanks-body">We'll call you to talk materials and set up samples.</p>
+      <div class="thanks-ctas">
+        <a class="si-btn si-btn-brass" href={site.phoneHref}>{site.phoneDisplay}</a>
+        <a class="si-btn si-btn-outline" href="/upholstery/">Back to upholstery</a>
+      </div>
+    </div>
+  </section>
+</InteriorsLayout>
+
+<style>
+  .thanks { min-height: 60vh; }
+  .thanks-body { margin-top: 22px; }
+  .thanks-ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+</style>

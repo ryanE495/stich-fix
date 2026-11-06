@@ -6,12 +6,54 @@ const { chair } = await fetchInteriorsJobs();
 ---
 
 <InteriorsSubPage
-  metaTitle="Residential Furniture Reupholstery | Western Slope | Stitchworks Interiors"
-  metaDescription="Sofas, chairs, headboards, benches and heirloom pieces reupholstered on Colorado's Western Slope. Real samples and a firm quote before anything is cut."
+  metaTitle="Residential Furniture Upholstery | Delta, Montrose & Telluride | Stitchworks Interiors"
+  metaDescription="Sofa, chair, headboard and bench reupholstery on Colorado's Western Slope. Real fabric and leather samples, firm quotes, built in our Delta shop."
   canonicalPath="/upholstery/residential/"
   current="residential"
   eyebrow="Residential"
   heading="Residential upholstery"
+  body="The good pieces are worth keeping. We strip them down, fix what's underneath, and recover them in fabric or leather you picked with your own hands."
+  buttonLabel="Book a consultation"
   photo={chair?.after}
   photoAlt={INTERIORS_ALT.chair}
+  list={{
+    heading: 'Pieces we recover',
+    items: [
+      'Sofas and sectionals',
+      'Armchairs and accent chairs',
+      'Dining chairs and seat cushions',
+      'Headboards',
+      'Benches and ottomans',
+      'Antiques and heirlooms',
+    ],
+    note: "Not sure if it's worth it? Send a photo and we'll tell you straight.",
+  }}
+  sections={[
+    {
+      heading: 'More than new fabric',
+      body: "Reupholstery isn't just a new cover. We check the frame, padding and support while it's apart, and replace what's worn out so the piece feels as good as it looks.",
+    },
+    {
+      heading: 'Recover or replace?',
+      body: "A well-built frame outlasts most new furniture. If it's solid, recovering it usually gets you a better piece than buying new at the same price. If it isn't, we'll say so.",
+    },
+  ]}
+  faqs={[
+    {
+      question: 'How much does it cost?',
+      answer: 'Every piece is different, so we quote by project after seeing it. Fabric or leather is usually the biggest variable. [ADD A STARTING RANGE IF YOU WANT ONE]',
+    },
+    {
+      question: 'How long does it take?',
+      answer: '[YOUR TYPICAL TURNAROUND], depending on the piece and material lead times.',
+    },
+    {
+      question: 'Can I bring my own fabric?',
+      answer: "Yes. Bring it in and we'll make sure there's enough for the piece.",
+    },
+    {
+      question: 'Do you pick up?',
+      answer: '[YOUR PICKUP & DELIVERY TERMS]',
+    },
+  ]}
 />

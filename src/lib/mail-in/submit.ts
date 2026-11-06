@@ -138,7 +138,7 @@ function isAlreadyUploaded(error: { message?: string; statusCode?: unknown; stat
   );
 }
 
-export async function createSupabase(target: SupabaseTarget) {
+async function createSupabase(target: SupabaseTarget) {
   const { createClient } = await import('@supabase/supabase-js');
   return createClient(target.url, target.anonKey, {
     auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false },

@@ -1,21 +1,32 @@
 ---
 /**
- * "Tell us about the piece." The quote form on every Interiors page. Saves to
- * the same place as mail-in requests, tagged source = 'upholstery', so it shows
- * in the admin app's Repairs tab. See src/lib/upholstery/submit.ts.
+ * "Tell us about the piece." The quote form on every Interiors page, handled by
+ * Netlify Forms (form name: upholstery-quote), the same way as the contact page.
+ * Submissions appear under Forms in the Netlify dashboard, not the admin app.
+ *
+ * Works without JavaScript: the browser checks the required fields and posts the
+ * form. With it, the rules below add friendlier errors and shrink photos first,
+ * because Netlify rejects a whole submission over 8 MB.
+ *
+ * Netlify takes one file per input, so "up to 3 photos" is three inputs.
  */
 import { site } from '../../config/site';
-import { getPublicSupabaseConfig } from '../../lib/supabase-public-config';
 
-const supabase = getPublicSupabaseConfig();
+interface Props {
+  /** Preselected project type, matching one of the labels below. */
+  defaultProjectType?: 'Restaurant or bar' | 'Designer or trade';
+}
+
+const { defaultProjectType } = Astro.props;
 
 const projectTypes = [
-  { value: 'residential', label: 'Residential furniture' },
-  { value: 'restaurant_bar', label: 'Restaurant or bar' },
-  { value: 'hotel_lodge', label: 'Hotel or lodge' },
-  { value: 'designer_trade', label: 'Designer or trade' },
-  { value: 'other', label: 'Other' },
+  'Residential furniture',
+  'Restaurant or bar',
+  'Hotel or lodge',
+  'Designer or trade',
+  'Other',
 ];
+const photoNumbers = [1, 2, 3];
 ---
 
 <section class="si-section si-dark" id="quote">
@@ -29,60 +40,60 @@ const projectTypes = [
       <a class="quote-phone" href={site.phoneHref}>{site.phoneDisplay}</a>
     </div>
 
-    <div
-      data-quote
+    <form
+      class="quote-form"
+      name="upholstery-quote"
+      method="POST"
+      action="/upholstery/thanks/"
+      enctype="multipart/form-data"
+      data-netlify="true"
+      data-netlify-honeypot="bot-field"
+      data-quote-form
       data-phone={site.phoneDisplay}
-      data-supabase-url={supabase?.url}
-      data-supabase-anon-key={supabase?.anonKey}
     >
-      <form class="quote-form" novalidate data-quote-form>
-        <div class="field">
-          <label for="q-name">Name</label>
-          <input id="q-name" name="contact_name" type="text" autocomplete="name" maxlength="200" required />
-        </div>
-        <div class="field-row">
-          <div class="field">
-            <label for="q-phone">Phone</label>
-            <input id="q-phone" name="contact_phone" type="tel" autocomplete="tel" maxlength="40" required />
-          </div>
-          <div class="field">
-            <label for="q-email">Email <span class="optional">(optional)</span></label>
-            <input id="q-email" name="contact_email" type="email" autocomplete="email" maxlength="254" />
-          </div>
-        </div>
-        <div class="field">
-          <label for="q-type">Project type</label>
-          <select id="q-type" name="project_type" required>
-            <option value="">Choose one</option>
-            {projectTypes.map((t) => <option value={t.value}>{t.label}</option>)}
-          </select>
-        </div>
-        <div class="field">
-          <label for="q-message">Message</label>
-          <textarea id="q-message" name="message" rows="5" maxlength="4000"></textarea>
-        </div>
-        <div class="field">
-          <label for="q-photos">Photos <span class="optional">(up to 3, optional)</span></label>
-          <input id="q-photos" name="photos" type="file" accept="image/*,.heic,.heif" multiple />
-        </div>
-        {/* Real people never see or fill this. */}
-        <div class="hp" aria-hidden="true">
-          <label for="q-website">Leave this empty</label>
-          <input id="q-website" name="website" type="text" tabindex="-1" autocomplete="off" />
-        </div>
-        <p class="form-error" role="alert" data-quote-error hidden></p>
-        <button class="si-btn si-btn-brass" type="submit" data-quote-submit>Send request</button>
-        <noscript>
-          <p class="form-note">This form needs JavaScript. Call or text {site.phoneDisplay} instead.</p>
-        </noscript>
-      </form>
-
-      <div class="form-done" role="status" tabindex="-1" data-quote-done hidden>
-        <h3>Thanks. We've got it.</h3>
-        <p>Your request number is <strong data-quote-number></strong>. We'll call you to talk materials and set up samples.</p>
-        <p data-quote-photo-note hidden>Not all of your photos came through. We'll ask for them when we talk.</p>
+      <input type="hidden" name="form-name" value="upholstery-quote" />
+      {/* Real people never see or fill this. */}
+      <div class="hp" aria-hidden="true">
+        <label for="q-bot">Leave this empty</label>
+        <input id="q-bot" name="bot-field" type="text" tabindex="-1" autocomplete="off" />
       </div>
-    </div>
+      <div class="field">
+        <label for="q-name">Name</label>
+        <input id="q-name" name="name" type="text" autocomplete="name" maxlength="200" required />
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label for="q-phone">Phone</label>
+          <input id="q-phone" name="phone" type="tel" autocomplete="tel" maxlength="40" required />
+        </div>
+        <div class="field">
+          <label for="q-email">Email <span class="optional">(optional)</span></label>
+          <input id="q-email" name="email" type="email" autocomplete="email" maxlength="254" />
+        </div>
+      </div>
+      <div class="field">
+        <label for="q-type">Project type</label>
+        <select id="q-type" name="project_type" required>
+          <option value="" selected={!defaultProjectType}>Choose one</option>
+          {projectTypes.map((type) => <option value={type} selected={type === defaultProjectType}>{type}</option>)}
+        </select>
+      </div>
+      <div class="field">
+        <label for="q-message">Message</label>
+        <textarea id="q-message" name="message" rows="5" maxlength="4000"></textarea>
+      </div>
+      <fieldset class="field photos">
+        <legend>Photos <span class="optional">(up to 3, optional)</span></legend>
+        {photoNumbers.map((n) => (
+          <div class="photo-row">
+            <label for={`q-photo${n}`}>Photo {n}</label>
+            <input id={`q-photo${n}`} name={`photo${n}`} type="file" accept="image/*,.heic,.heif" />
+          </div>
+        ))}
+      </fieldset>
+      <p class="form-error" role="alert" data-quote-error hidden></p>
+      <button class="si-btn si-btn-brass" type="submit" data-quote-submit>Send request</button>
+    </form>
   </div>
 </section>
 
@@ -99,10 +110,10 @@ const projectTypes = [
   }
   .quote-phone:hover { text-decoration: underline; }
 
-  .quote-form, .form-done { background: var(--si-raised); border: 1px solid var(--si-border); padding: 32px; }
+  .quote-form { background: var(--si-raised); border: 1px solid var(--si-border); padding: 32px; }
   .field { margin-bottom: 20px; min-width: 0; }
   .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0 18px; }
-  label { display: block; margin-bottom: 7px; font-size: 14px; font-weight: 600; color: var(--si-on-dark); }
+  label, legend { display: block; margin-bottom: 7px; font-size: 14px; font-weight: 600; color: var(--si-on-dark); }
   .optional { font-weight: 400; color: var(--si-on-dark-quiet); }
   input, select, textarea {
     display: block;
@@ -118,6 +129,11 @@ const projectTypes = [
     font-size: 16px;
   }
   textarea { resize: vertical; }
+
+  .photos { border: 0; margin-left: 0; margin-right: 0; padding: 0; }
+  legend { padding: 0; }
+  .photo-row { display: grid; grid-template-columns: 62px minmax(0, 1fr); align-items: center; gap: 10px; margin-top: 8px; }
+  .photo-row label { margin: 0; font-weight: 400; color: var(--si-on-dark-muted); }
   input[type='file'] { padding: 9px; color: var(--si-on-dark-muted); font-size: 14px; }
   input[type='file']::file-selector-button {
     margin-right: 12px;
@@ -136,129 +152,105 @@ const projectTypes = [
   .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
   .form-error { margin: 0 0 16px; padding: 10px 12px; border: 1px solid #F2A68F; color: #F9C9BA; font-size: 15px; }
   .form-error[hidden] { display: none; }
-  .form-note { margin-top: 14px; font-size: 14px; color: var(--si-on-dark-muted); }
   button[disabled] { opacity: 0.7; cursor: progress; }
-  .form-done { outline: none; }
-  .form-done[hidden] { display: none; }
-  .form-done h3 { margin-bottom: 14px; }
-  .form-done p { color: var(--si-on-dark-muted); }
-  .form-done p + p { margin-top: 12px; }
-  .form-done p[hidden] { display: none; }
-  .form-done strong { color: var(--si-brass); font-family: var(--si-mono); font-weight: 400; }
 
   @media (max-width: 900px) {
     .quote-grid { grid-template-columns: 1fr; gap: 40px; }
   }
   @media (max-width: 520px) {
     .field-row { grid-template-columns: 1fr; }
-    .quote-form, .form-done { padding: 22px 18px; }
+    .quote-form { padding: 22px 18px; }
+    .photo-row { grid-template-columns: 1fr; gap: 4px; }
     button[type='submit'] { width: 100%; }
   }
 </style>
 
 <script>
-  import { SubmitError } from '../../lib/mail-in/submit';
-  import { MAX_PHOTOS, submitUpholsteryRequest } from '../../lib/upholstery/submit';
+  import { compressPhoto } from '../../lib/mail-in/compress-photo';
 
-  const root = document.querySelector<HTMLElement>('[data-quote]');
-  const form = root?.querySelector<HTMLFormElement>('[data-quote-form]');
-  if (root && form) {
-    const startedAt = Date.now();
-    const phone = root.dataset.phone ?? '';
-    const target =
-      root.dataset.supabaseUrl && root.dataset.supabaseAnonKey
-        ? { url: root.dataset.supabaseUrl, anonKey: root.dataset.supabaseAnonKey }
-        : null;
-    // Kept across retries, so a retry can't create a second request.
-    const submissionId = crypto.randomUUID();
+  // Netlify's limit is 8 MB for the whole request. This leaves room for the rest of it.
+  const MAX_PHOTO_BYTES = 7.5 * 1024 * 1024;
 
-    const errorBox = root.querySelector<HTMLElement>('[data-quote-error]')!;
-    const done = root.querySelector<HTMLElement>('[data-quote-done]')!;
-    const button = root.querySelector<HTMLButtonElement>('[data-quote-submit]')!;
-    const field = <T extends Element>(name: string) => form.elements.namedItem(name) as unknown as T;
-    const photosInput = field<HTMLInputElement>('photos');
+  const form = document.querySelector<HTMLFormElement>('[data-quote-form]');
+  if (form) {
+    // These rules replace the browser's own bubbles once scripts are running.
+    form.noValidate = true;
+    const phone = form.dataset.phone ?? '';
+    const errorBox = form.querySelector<HTMLElement>('[data-quote-error]')!;
+    const button = form.querySelector<HTMLButtonElement>('[data-quote-submit]')!;
+    const buttonLabel = button.textContent;
+    const fileInputs = Array.from(form.querySelectorAll<HTMLInputElement>('input[type="file"]'));
+    const field = (name: string) => form.elements.namedItem(name) as HTMLInputElement;
 
     const clearErrors = () => {
       errorBox.hidden = true;
       form.querySelectorAll('[aria-invalid]').forEach((el) => el.removeAttribute('aria-invalid'));
     };
-    const showError = (message: string, fieldName?: string) => {
+    const showError = (message: string, el: HTMLElement) => {
       errorBox.textContent = message;
       errorBox.hidden = false;
-      const el = fieldName ? field<HTMLElement>(fieldName) : null;
-      if (el && 'focus' in el) {
-        el.setAttribute('aria-invalid', 'true');
-        el.focus();
-      }
+      el.setAttribute('aria-invalid', 'true');
+      el.focus();
     };
 
-    /** The same rules the database enforces, so most mistakes never leave the page. */
     const validate = (): boolean => {
-      const value = (name: string) => field<HTMLInputElement>(name).value.trim();
-      if (!value('contact_name')) { showError('Enter your name.', 'contact_name'); return false; }
-      if (![10, 11].includes(value('contact_phone').replace(/\D/g, '').length)) {
-        showError('Enter a 10-digit phone number with the area code.', 'contact_phone');
+      const value = (name: string) => field(name).value.trim();
+      if (!value('name')) { showError('Enter your name.', field('name')); return false; }
+      if (![10, 11].includes(value('phone').replace(/\D/g, '').length)) {
+        showError('Enter a 10-digit phone number with the area code.', field('phone'));
         return false;
       }
-      const email = value('contact_email');
+      const email = value('email');
       if (email && !/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(email)) {
-        showError('That email address looks incomplete.', 'contact_email');
+        showError('That email address looks incomplete.', field('email'));
         return false;
       }
-      if (!value('project_type')) { showError('Choose a project type.', 'project_type'); return false; }
-      if ((photosInput.files?.length ?? 0) > MAX_PHOTOS) {
-        showError(`Choose up to ${MAX_PHOTOS} photos.`, 'photos');
-        return false;
-      }
+      if (!value('project_type')) { showError('Choose a project type.', field('project_type')); return false; }
       return true;
     };
 
-    const failureMessage = (err: unknown): { message: string; field?: string } => {
-      const failure = err instanceof SubmitError ? err.failure : null;
-      if (failure?.kind === 'rejected') return { message: failure.message, field: failure.field };
-      if (failure?.kind === 'network') {
-        return { message: `That didn't send, and it looks like a connection problem. Your answers are still here, so try again, or call or text ${phone}.` };
-      }
-      return { message: `That didn't send. Please call or text ${phone} and we'll take it from there.` };
+    /** Swaps each chosen photo for a smaller copy. Keeps the original if that isn't possible. */
+    const shrinkPhotos = async () => {
+      await Promise.all(
+        fileInputs.map(async (input) => {
+          const file = input.files?.[0];
+          if (!file) return;
+          const smaller = await compressPhoto(file);
+          if (smaller === file) return;
+          const transfer = new DataTransfer();
+          transfer.items.add(smaller);
+          input.files = transfer.files;
+        }),
+      );
     };
+    const photoBytes = () => fileInputs.reduce((total, input) => total + (input.files?.[0]?.size ?? 0), 0);
+
+    const resetButton = () => {
+      button.disabled = false;
+      button.textContent = buttonLabel;
+    };
+    // Coming back with the browser's Back button can restore the "Sending…" state.
+    window.addEventListener('pageshow', resetButton);
 
     form.addEventListener('submit', async (event) => {
       event.preventDefault();
       clearErrors();
       if (!validate()) return;
 
-      const value = (name: string) => field<HTMLInputElement>(name).value;
-      const label = button.textContent;
       button.disabled = true;
       button.textContent = 'Sending…';
       try {
-        const result = await submitUpholsteryRequest(
-          target,
-          {
-            contact_name: value('contact_name'),
-            contact_phone: value('contact_phone'),
-            contact_email: value('contact_email'),
-            project_type: value('project_type'),
-            message: value('message'),
-            website: value('website'),
-            form_elapsed_ms: Date.now() - startedAt,
-            client_submission_id: submissionId,
-          },
-          Array.from(photosInput.files ?? []),
-        );
-        root.querySelector('[data-quote-number]')!.textContent = result.requestNumber;
-        root.querySelector<HTMLElement>('[data-quote-photo-note]')!.hidden = result.photoFailures === 0;
-        form.hidden = true;
-        done.hidden = false;
-        done.focus();
+        await shrinkPhotos();
       } catch (err) {
-        const { message, field: fieldName } = failureMessage(err);
-        const known = fieldName && form.elements.namedItem(fieldName) ? fieldName : undefined;
-        showError(message, known);
-      } finally {
-        button.disabled = false;
-        button.textContent = label;
+        console.warn('[upholstery] could not shrink photos:', err instanceof Error ? err.message : err);
       }
+      if (photoBytes() > MAX_PHOTO_BYTES) {
+        resetButton();
+        const firstPhoto = fileInputs.find((input) => input.files?.length) ?? fileInputs[0];
+        showError(`Those photos are too large to send together. Try fewer, or text them to ${phone}.`, firstPhoto);
+        return;
+      }
+      form.submit();
     });
   }
 </script>

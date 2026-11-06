@@ -26,11 +26,13 @@ interface Props {
   jsonLd?: object | object[];
   /** Keep a page out of search results. The sitemap filter is separate. */
   noindex?: boolean;
+  /** Where the header's quote button goes. Pages without the form point at the hub's. */
+  quoteHref?: string;
   /** Which header link is the current page. */
   current?: 'residential' | 'commercial';
 }
 
-const { title, description, canonicalPath, ogImage = seo.ogImage, jsonLd, noindex = false, current } = Astro.props;
+const { title, description, canonicalPath, ogImage = seo.ogImage, jsonLd, noindex = false, quoteHref = '#quote', current } = Astro.props;
 
 const canonical = new URL(canonicalPath, site.url).toString();
 const schemas = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
@@ -119,7 +121,7 @@ const links = [
         </nav>
         <div class="si-header-actions">
           <a class="si-back" href="/">← Canvas &amp; gear</a>
-          <a class="si-btn si-btn-brass si-btn-small" href="#quote">Request a quote</a>
+          <a class="si-btn si-btn-brass si-btn-small" href={quoteHref}>Request a quote</a>
         </div>
       </div>
     </header>
@@ -257,8 +259,8 @@ const links = [
     color: var(--si-on-light-muted);
   }
 
-  /* A stub for copy that hasn't been written. Loud on purpose. */
-  .si-todo { font-family: var(--si-mono); font-size: 14px; color: #8A1F11; background: #FBEDE2; padding: 10px 14px; }
+  /* A placeholder for copy that hasn't been written. Loud on purpose. */
+  .si-fill { font-family: var(--si-mono); font-size: 0.85em; color: #8A1F11; background: #FBEDE2; padding: 2px 6px; }
 
   .si-skip {
     position: absolute;

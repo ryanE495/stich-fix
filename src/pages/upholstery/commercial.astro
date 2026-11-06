@@ -6,12 +6,54 @@ const { stools } = await fetchInteriorsJobs();
 ---
 
 <InteriorsSubPage
-  metaTitle="Commercial & Hospitality Upholstery | Western Slope | Stitchworks Interiors"
-  metaDescription="Restaurant booths, bar stools, hotel and lodge seating and gym pads on Colorado's Western Slope. Commercial-grade materials, scheduled around your hours."
+  metaTitle="Commercial Upholstery for Restaurants, Hotels & Lodges | Western Slope | Stitchworks Interiors"
+  metaDescription="Restaurant booths, bar stools, hotel and lodge seating, and gym pads reupholstered on Colorado's Western Slope. Commercial-grade materials, scheduled around your hours."
   canonicalPath="/upholstery/commercial/"
   current="commercial"
   eyebrow="Commercial & hospitality"
-  heading="Commercial & hospitality upholstery"
+  heading="Commercial upholstery"
+  body="Torn booths and cracked stools are the first thing customers notice. We recover your seating in materials built for heavy use, on a schedule that keeps your doors open."
+  buttonLabel="Request a walkthrough"
   photo={stools?.after}
   photoAlt={INTERIORS_ALT.stools}
+  defaultProjectType="Restaurant or bar"
+  list={{
+    heading: 'What we work on',
+    items: [
+      'Restaurant booths and banquettes',
+      'Bar and counter stools',
+      'Dining chairs',
+      'Hotel and lodge lobby seating',
+      'Waiting room furniture',
+      'Gym and fitness equipment pads',
+    ],
+  }}
+  sections={[
+    {
+      heading: 'Built for heavy use',
+      body: 'Commercial seating takes more abuse in a month than home furniture does in a year. We use commercial-grade vinyl, fabric and leather made for spills, cleaning chemicals and constant use, and we can source to a fire-code spec if your space requires one.',
+    },
+    {
+      heading: 'Scheduled around your hours',
+      body: "We can phase the work so part of your seating is always in service, pull pieces after close, or plan around your slow season. [CONFIRM WHAT YOU'LL OFFER: AFTER-HOURS / PHASED / ON-SITE]",
+    },
+    {
+      heading: 'One piece or the whole room',
+      body: "Fixing one torn booth so it matches the rest, or redoing the whole dining room, it's a conversation either way.",
+    },
+  ]}
+  faqs={[
+    {
+      question: 'Can you match our existing material?',
+      answer: "Often, yes. Send a photo or a scrap and we'll try to find it or something close.",
+    },
+    {
+      question: 'Do you do on-site work?',
+      answer: '[YOUR ANSWER]',
+    },
+    {
+      question: 'How do you price commercial jobs?',
+      answer: 'By project, after a walkthrough or photos. Larger jobs get a written quote with a timeline.',
+    },
+  ]}
 />

@@ -1,0 +1,13 @@
+---
+/**
+ * Copy that may hold a [BRACKETED] placeholder. Each placeholder renders
+ * highlighted so it can't be missed until the real wording replaces it.
+ */
+interface Props {
+  text: string;
+}
+
+const parts = Astro.props.text.split(/(\[[^\]]+\])/).filter(Boolean);
+---
+
+{parts.map((part) => (part.startsWith('[') ? <mark class="si-fill">{part}</mark> : part))}

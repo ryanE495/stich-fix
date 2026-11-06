@@ -9,7 +9,7 @@
  * the after photo's clip and the seam's position together.
  */
 import PortfolioPhoto from './PortfolioPhoto.astro';
-import { pickThumbnail, categoryLabel, type PortfolioItemWithSlug } from '../lib/portfolio';
+import { pickThumbnail, categoryLabel, isFurniture, type PortfolioItemWithSlug } from '../lib/portfolio';
 
 interface Props {
   items: PortfolioItemWithSlug[];
@@ -43,6 +43,7 @@ const sizes =
       <li
         class="sc-card"
         data-cat={filterable ? p.category : undefined}
+        data-furniture={filterable && isFurniture(p) ? 'true' : undefined}
         style={[
           revealEach ? `--sc-i: ${i % (layout === 'two' ? 2 : 3)}` : '',
           filterable ? `view-transition-name: sc-${p.slug.slice(0, 60)}` : '',

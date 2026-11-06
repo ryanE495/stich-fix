@@ -29,11 +29,11 @@ export const site = {
 // (build.format: 'directory'). Mixed /services and /services/ internal links
 // split signals across two URLs for the same page.
 export const nav = [
-  { href: '/', label: 'Home', key: 'home' },
   { href: '/services/', label: 'Services & Pricing', key: 'services' },
   // Top-level on purpose: mail-in is its own business line, not a local service.
   { href: '/mail-in-repair/', label: 'Mail-In Repair', key: 'mail-in' },
   { href: '/custom-builds/', label: 'Custom Builds', key: 'custom-builds' },
+  { href: '/upholstery/', label: 'Upholstery', key: 'upholstery' },
   { href: '/portfolio/', label: 'Portfolio', key: 'portfolio' },
   { href: '/contact/', label: 'Contact', key: 'contact' },
 ] as const;
@@ -49,8 +49,9 @@ export const customBuildLinks = [
 ] as const;
 
 // Keys that can appear as `active` on a page — includes the dropdown parent
-// 'service-areas' even though it's not in the flat nav array above.
-export type NavKey = (typeof nav)[number]['key'] | 'service-areas';
+// 'service-areas' and 'home' (the logo links home) even though they're not in
+// the flat nav array above.
+export type NavKey = (typeof nav)[number]['key'] | 'service-areas' | 'home';
 
 /**
  * SEO constants — OG image, logo image, schema @id anchors.

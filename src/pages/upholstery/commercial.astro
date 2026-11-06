@@ -1,0 +1,17 @@
+---
+import InteriorsSubPage from '../../components/interiors/InteriorsSubPage.astro';
+import { fetchInteriorsJobs, INTERIORS_ALT } from '../../lib/interiors-photos';
+
+const { stools } = await fetchInteriorsJobs();
+---
+
+<InteriorsSubPage
+  metaTitle="Commercial & Hospitality Upholstery | Western Slope | Stitchworks Interiors"
+  metaDescription="Restaurant booths, bar stools, hotel and lodge seating and gym pads on Colorado's Western Slope. Commercial-grade materials, scheduled around your hours."
+  canonicalPath="/upholstery/commercial/"
+  current="commercial"
+  eyebrow="Commercial & hospitality"
+  heading="Commercial & hospitality upholstery"
+  photo={stools?.after}
+  photoAlt={INTERIORS_ALT.stools}
+/>

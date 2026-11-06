@@ -1,0 +1,17 @@
+---
+import InteriorsSubPage from '../../components/interiors/InteriorsSubPage.astro';
+import { fetchInteriorsJobs, INTERIORS_ALT } from '../../lib/interiors-photos';
+
+const { chair } = await fetchInteriorsJobs();
+---
+
+<InteriorsSubPage
+  metaTitle="Residential Furniture Reupholstery | Western Slope | Stitchworks Interiors"
+  metaDescription="Sofas, chairs, headboards, benches and heirloom pieces reupholstered on Colorado's Western Slope. Real samples and a firm quote before anything is cut."
+  canonicalPath="/upholstery/residential/"
+  current="residential"
+  eyebrow="Residential"
+  heading="Residential upholstery"
+  photo={chair?.after}
+  photoAlt={INTERIORS_ALT.chair}
+/>

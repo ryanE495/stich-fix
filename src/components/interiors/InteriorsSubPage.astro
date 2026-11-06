@@ -1,0 +1,62 @@
+---
+/**
+ * Scaffold for /upholstery/residential, /commercial and /trade: hero, what we
+ * do, quote form. Copy is stubbed until it's written. These pages are noindex
+ * and filtered out of the sitemap in astro.config.mjs; remove both once the
+ * copy is in, and search for "TODO" to find every stub.
+ */
+import InteriorsLayout from '../../layouts/InteriorsLayout.astro';
+import InteriorsPhoto from './InteriorsPhoto.astro';
+import QuoteForm from './QuoteForm.astro';
+
+interface Props {
+  metaTitle: string;
+  metaDescription: string;
+  canonicalPath: string;
+  current?: 'residential' | 'commercial';
+  eyebrow: string;
+  heading: string;
+  photo?: string | null;
+  photoAlt: string;
+}
+
+const { metaTitle, metaDescription, canonicalPath, current, eyebrow, heading, photo, photoAlt } = Astro.props;
+---
+
+<InteriorsLayout title={metaTitle} description={metaDescription} canonicalPath={canonicalPath} current={current} noindex>
+  <section class="si-section si-dark">
+    <div class="si-wrap sub-hero">
+      <div>
+        <p class="si-eyebrow">{eyebrow}</p>
+        <h1>{heading}</h1>
+        <p class="si-todo sub-stub">TODO: hero copy</p>
+        <a class="si-btn si-btn-brass sub-cta" href="#quote">Book a consultation</a>
+      </div>
+      <figure class="si-frame sub-photo">
+        <InteriorsPhoto src={photo} alt={photoAlt} label={heading} loading="eager" sizes="(max-width: 900px) 100vw, 572px" />
+      </figure>
+    </div>
+  </section>
+
+  <section class="si-section si-light">
+    <div class="si-wrap">
+      <p class="si-eyebrow">What we do</p>
+      <h2>TODO: section heading</h2>
+      <p class="si-todo sub-stub">TODO: what we do on this page</p>
+    </div>
+  </section>
+
+  <QuoteForm />
+</InteriorsLayout>
+
+<style>
+  .sub-hero { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
+  .sub-stub { margin-top: 24px; }
+  .sub-cta { margin-top: 28px; }
+  .sub-photo { height: 440px; }
+  .sub-photo :global(img) { object-position: 50% 65%; }
+  @media (max-width: 900px) {
+    .sub-hero { grid-template-columns: 1fr; gap: 40px; }
+    .sub-photo { height: auto; aspect-ratio: 4 / 3; }
+  }
+</style>

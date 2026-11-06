@@ -472,13 +472,13 @@ body.menu-open { overflow: hidden; }
   .brand-text small { font-size: 9px; }
 }
 
-/* Update the existing nav also needs a min-width: 0 to allow ellipsis on cramped widths */
+/* Sized so the logo, every link and the phone fit the same 1180px container as
+   the page content, with their edges on its edges, at every desktop width. */
 @media (min-width: 1200px) {
-  .nav-inner { gap: 24px; }
-}
-/* Just above the breakpoint, tighten link spacing so the nav keeps some slack. */
-@media (min-width: 1200px) and (max-width: 1320px) {
-  .nav-links { gap: 18px; }
+  .nav-inner { gap: 16px; }
+  .nav-links { gap: 14px; }
+  .nav-links a, .nav-dropdown-trigger { font-size: 13.5px; }
+  .brand-mark { width: 48px; height: 48px; }
 }
 
 /* ---------------- Buttons ---------------- */

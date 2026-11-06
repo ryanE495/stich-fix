@@ -2,7 +2,7 @@
 import Layout from '../../layouts/Layout.astro';
 import SewnCards from '../../components/SewnCards.astro';
 import { site, seo } from '../../config/site';
-import { fetchPublishedPortfolio, withSlugs, categoryLabel } from '../../lib/portfolio';
+import { fetchPublishedPortfolio, withSlugs, categoryLabel, isFurniture } from '../../lib/portfolio';
 
 const items = withSlugs(await fetchPublishedPortfolio());
 
@@ -14,6 +14,10 @@ for (const item of items) counts.set(item.category, (counts.get(item.category) ?
 const filters = [...counts]
   .sort((a, b) => b[1] - a[1])
   .map(([cat, n]) => ({ cat, n, label: categoryLabel(cat), hash: cat.replace(/_/g, '-') }));
+
+// Furniture cuts across categories (see isFurniture), so it isn't one of the above.
+const furnitureCount = items.filter(isFurniture).length;
+if (furnitureCount) filters.push({ cat: 'furniture', n: furnitureCount, label: 'Furniture', hash: 'furniture' });
 
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -228,7 +232,7 @@ const jsonLd = {
       const update = () => {
         let shown = 0;
         for (const card of cards) {
-          const on = cat === 'all' || card.dataset.cat === cat;
+          const on = cat === 'all' || card.dataset.cat === cat || (cat === 'furniture' && card.dataset.furniture === 'true');
           card.hidden = !on;
           // A card revealed by filtering may never have scrolled into view.
           if (on) { shown++; card.classList.add('is-visible'); }

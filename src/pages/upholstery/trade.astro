@@ -1,0 +1,16 @@
+---
+import InteriorsSubPage from '../../components/interiors/InteriorsSubPage.astro';
+import { fetchInteriorsJobs, INTERIORS_ALT } from '../../lib/interiors-photos';
+
+const { chair } = await fetchInteriorsJobs();
+---
+
+<InteriorsSubPage
+  metaTitle="Upholstery for Designers & Trade | Western Slope | Stitchworks Interiors"
+  metaDescription="Send the drawings and fabric callouts. Upholstery sourced to spec or with offered equivalents, and stitch samples for client sign-off, on Colorado's Western Slope."
+  canonicalPath="/upholstery/trade/"
+  eyebrow="Designers & trade"
+  heading="Upholstery for designers & trade"
+  photo={chair?.after}
+  photoAlt={INTERIORS_ALT.chair}
+/>

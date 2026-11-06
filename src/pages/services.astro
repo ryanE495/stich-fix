@@ -152,6 +152,9 @@ const jsonLd = {
           <div class="cat-head" data-reveal>
             <span class="cat-num">{cat.num}</span>
             <h2>{cat.title}</h2>
+            {cat.id === 'commercial' && (
+              <a class="cat-more" href="/upholstery/commercial/">Commercial &amp; hospitality upholstery →</a>
+            )}
           </div>
           <div class:list={['cat-body', { 'has-photo': photo }]}>
             <ul class="price-list" data-reveal style="--reveal-delay: 140ms">
@@ -356,6 +359,8 @@ const jsonLd = {
     margin-bottom: 28px;
     flex-wrap: wrap;
   }
+  .cat-more { margin-left: auto; font-weight: 600; color: var(--rust-dark); }
+  .cat-more:hover { color: var(--charcoal); }
   .cat-num {
     font-family: var(--f-mono);
     font-size: 12px;

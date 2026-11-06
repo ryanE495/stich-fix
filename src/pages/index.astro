@@ -10,6 +10,8 @@ import { site, seo } from '../config/site';
 import { fetchPublishedPortfolio, fetchRecentPortfolio, withSlugs } from '../lib/portfolio';
 import AreasServed from '../components/AreasServed.astro';
 import MailInCallout from '../components/MailInCallout.astro';
+// One heading on the Interiors half: 600 weight, latin, no preload. font-display: swap comes with it.
+import '@fontsource/cormorant-garamond/latin-600.css';
 
 // Hero plate: Ryan's pick for the strongest before/after in the portfolio.
 const PORTFOLIO_IMAGES = 'https://bswmrfxdadcmuyhmsagv.supabase.co/storage/v1/object/public/stitchworks-portfolio-images';
@@ -31,6 +33,10 @@ const cardPhoto = (slug: string) => {
   const job = portfolio.find((p) => p.slug === slug);
   return job?.after_image_url ? { src: job.after_image_url, alt: job.title } : null;
 };
+// The Interiors half of the hero: the strongest furniture job so far.
+const interiorsHeroPhoto = cardPhoto('leather-rolled-arm-re-cover');
+if (!interiorsHeroPhoto) console.warn('[home] no portfolio photo found for the Interiors hero');
+
 const serviceCardPhotos = {
   outdoor: cardPhoto('canvas-tipi-repair-multi-tear-restoration'),
   raft: cardPhoto('nrs-raft-bag-zipper-replacement'),
@@ -140,7 +146,8 @@ const jsonLd = {
 >
   <!-- HERO -->
   <section class="hero" data-screen-label="01 Hero">
-    <div class="wrap">
+    <div class="hero-half hero-canvas">
+      <div class="hero-half-inner">
       <div class="hero-meta" data-hero-in style="--hero-delay: 0.05s">
         <span>Repair shop №001</span>
         <span class="dot"></span>
@@ -159,15 +166,46 @@ const jsonLd = {
             <a href="/contact/" class="btn btn-secondary">Send a photo of the damage →</a>
           </div>
         </div>
-        <PlateSwap
-          before={heroJob.before}
-          after={heroJob.after}
-          alt={heroJob.alt}
-          caption="Plate 01 / Wall tent, before & after"
-          captionHref={heroJob.href}
-          location={site.location}
-          sizes="(max-width: 720px) 100vw, (max-width: 1180px) 45vw, 540px"
-        />
+        <div class="hero-photo">
+          <PlateSwap
+            before={heroJob.before}
+            after={heroJob.after}
+            alt={heroJob.alt}
+            caption="Plate 01 / Wall tent, before & after"
+            captionHref={heroJob.href}
+            location={site.location}
+            sizes="(max-width: 600px) 100vw, (max-width: 1023px) 560px, min(42vw, 506px)"
+          />
+        </div>
+      </div>
+      </div>
+    </div>
+
+    <div class="hero-half hero-interiors">
+      <div class="hero-half-inner" data-hero-in style="--hero-delay: 0.18s">
+        <p class="hi-eyebrow">Stitchworks Interiors</p>
+        <h2>Furniture &amp; commercial upholstery</h2>
+        <div class="hi-lower">
+          <p class="hi-body">
+            Reupholstery for homes, restaurants, hotels and lodges across the Western Slope. Fabric and leather sourcing, samples, and a real conversation before anything gets cut.
+          </p>
+          <div class="hero-ctas">
+            <a href="/upholstery/" class="hi-btn hi-btn-primary">Explore upholstery →</a>
+            <a href="/upholstery/#quote" class="hi-btn hi-btn-outline">Request a consultation</a>
+          </div>
+          <div class="hero-photo">
+            <div class="hi-frame">
+              {interiorsHeroPhoto && (
+                <PortfolioPhoto
+                  src={interiorsHeroPhoto.src}
+                  alt="Leather rolled arm after re-covering, with brass nailhead trim"
+                  sizes="(max-width: 600px) 100vw, (max-width: 1023px) 560px, min(42vw, 506px)"
+                />
+              )}
+            </div>
+            <p class="hi-label">Residential · Restaurants · Hotels · Lodges</p>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -467,12 +505,29 @@ const jsonLd = {
 
 <style>
   /* ========== HOME — scoped to index ========== */
-  .hero { padding: 64px 0 96px; position: relative; }
+  /* 50/50 at 1024 and up, canvas first when stacked. Each half's content sits
+     against the center line, and the photos line up along the bottom. */
+  .hero { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); }
+  .hero-half { padding: 56px 28px 72px; min-width: 0; }
+  .hero-half-inner { display: flex; flex-direction: column; height: 100%; }
+  .hero-photo { max-width: 560px; }
+  /* Desktop: the outer edges land on the same 1180px container as the nav and
+     the page, and the buttons and both photos clear the fold at 1440x900. */
+  @media (min-width: 1024px) {
+    .hero { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+    .hero-half { padding: 32px 56px 52px 28px; }
+    .hero-interiors { padding: 32px 28px 52px 56px; }
+    .hero-half-inner { max-width: 506px; }
+    .hero-canvas .hero-half-inner { margin-left: auto; }
+    .hero-interiors .hero-half-inner { margin-right: auto; }
+    .hero-photo { max-width: none; margin-top: auto; }
+    .hero .hero-photo :global(.ps-frame) { aspect-ratio: auto; height: 300px; }
+  }
   .hero-meta {
     display: flex; align-items: center; gap: 18px;
     font-family: var(--f-mono); font-size: 11px;
     letter-spacing: 0.18em; text-transform: uppercase;
-    color: var(--muted); margin-bottom: 44px; flex-wrap: wrap;
+    color: var(--muted); margin-bottom: 36px; flex-wrap: wrap;
   }
   .hero-meta .dot { width: 5px; height: 5px; border-radius: 50%; background: var(--rust); }
   .hero h1 {
@@ -482,15 +537,84 @@ const jsonLd = {
   }
   .hero h1 em { font-style: italic; font-weight: 400; color: var(--river); display: block; }
   .hero-lower {
-    margin-top: 56px; display: grid;
-    grid-template-columns: 1.1fr 1fr; gap: 64px;
-    align-items: start; padding-top: 40px;
+    margin-top: 40px; display: flex; flex-direction: column; flex: 1;
+    gap: 36px; padding-top: 32px;
     border-top: 1px solid var(--rule-strong);
+  }
+
+  /* Interiors half: its own colors and display font, scoped here. */
+  @font-face {
+    font-family: 'Cormorant Fallback';
+    src: local('Times New Roman'), local('Times');
+    size-adjust: 90%;
+  }
+  .hero-interiors { background: #1E1A17; color: #F2ECE3; }
+  .hi-eyebrow {
+    margin: 0 0 36px;
+    font-family: var(--f-mono); font-size: 11px;
+    letter-spacing: 0.18em; text-transform: uppercase;
+    color: #CFAE76;
+  }
+  .hero-interiors h2 {
+    margin: 0;
+    font-family: 'Cormorant Garamond', 'Cormorant Fallback', 'Times New Roman', serif;
+    font-size: clamp(52px, 8.2vw, 88px);
+    font-weight: 600; line-height: 0.98; letter-spacing: -0.015em;
+    max-width: 14ch; text-wrap: balance; color: #F2ECE3;
+  }
+  .hi-lower {
+    margin-top: 40px; display: flex; flex-direction: column; flex: 1;
+    gap: 36px; padding-top: 32px;
+    border-top: 1px solid #3E3630;
+  }
+  .hi-body { margin: 0; font-size: 19px; line-height: 1.55; max-width: 46ch; color: #CBC2B6; }
+  .hi-lower .hero-ctas { margin-top: -8px; }
+  .hi-btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    padding: 16px 26px; border: 1px solid #CFAE76; border-radius: 2px;
+    font-family: var(--f-sans); font-size: 16px; font-weight: 600;
+    text-decoration: none; transition: background-color 0.15s ease, color 0.15s ease;
+  }
+  .hi-btn-primary { background: #CFAE76; color: #1E1A17; }
+  .hi-btn-primary:hover { background: #F2ECE3; border-color: #F2ECE3; }
+  .hi-btn-outline { color: #F2ECE3; }
+  .hi-btn-outline:hover { background: #CFAE76; color: #1E1A17; }
+  .hi-btn:focus-visible { outline: 2px solid #CFAE76; outline-offset: 3px; }
+  /* Same frame as the before/after plate on the other half. */
+  .hi-frame { position: relative; overflow: hidden; aspect-ratio: 5 / 4; background: #2C2622; }
+  .hi-frame :global(img) {
+    position: absolute; inset: 0; display: block;
+    width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%;
+  }
+  .hi-label {
+    margin: 10px 0 0;
+    font-family: var(--f-mono); font-size: 11px;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    color: #A99E90;
+  }
+  @media (max-width: 900px) {
+    .hi-frame { aspect-ratio: 4 / 3; }
   }
   .hero-sub { margin: 0; font-size: 19px; line-height: 1.55; max-width: 46ch; color: var(--ink); }
   .hero-sub a { color: inherit; text-decoration: none; border-bottom: 1px solid var(--rule-strong); }
   .hero-sub a:hover { color: var(--rust); border-bottom-color: var(--rust); }
   .hero-ctas { margin-top: 28px; display: flex; gap: 14px; flex-wrap: wrap; }
+
+  /* Desktop hero sizes. Stays after every base hero rule above so these win. */
+  @media (min-width: 1024px) {
+    .hero h1 { font-size: clamp(40px, 4vw, 58px); }
+    .hero-meta { margin-bottom: 20px; gap: 10px; font-size: 10px; letter-spacing: 0.14em; }
+    .hero-lower { margin-top: 22px; padding-top: 18px; gap: 20px; }
+    .hero-sub { font-size: 17px; }
+    .hero-ctas { margin-top: 16px; }
+    .hero-interiors h2 { font-size: clamp(44px, 4.5vw, 64px); }
+    .hi-eyebrow { margin-bottom: 20px; }
+    .hi-lower { margin-top: 22px; padding-top: 18px; gap: 20px; }
+    .hi-body { font-size: 17px; }
+    .hi-lower .hero-ctas { margin-top: -4px; }
+    .hi-frame { aspect-ratio: auto; height: 300px; }
+    .hi-label { margin-top: 14px; }
+  }
 
   .marquee {
     background: var(--charcoal); color: var(--canvas);
@@ -756,7 +880,6 @@ const jsonLd = {
 
 
   @media (max-width: 900px) {
-    .hero-lower { grid-template-columns: 1fr; gap: 36px; }
     .personal-grid { grid-template-columns: 1fr; gap: 32px; }
     .personal-photo-wrap { max-width: 280px; }
     .service-cards { grid-template-columns: 1fr; }

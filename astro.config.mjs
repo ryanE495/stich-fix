@@ -31,9 +31,13 @@ export default defineConfig({
     sitemap({
       changefreq: 'weekly',
       priority: 0.8,
-      // Transactional pages stay out of the sitemap (they're also noindex).
+      // Transactional pages stay out of the sitemap (they're also noindex), and
+      // so do the Interiors sub-pages until their copy is written.
       filter: (page) =>
-        !page.includes('/admin/') && !page.includes('/404') && !page.includes('/mail-in-repair/start'),
+        !page.includes('/admin/') &&
+        !page.includes('/404') &&
+        !page.includes('/mail-in-repair/start') &&
+        !/\/upholstery\/(residential|commercial|trade)/.test(page),
     }),
   ],
 });

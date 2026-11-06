@@ -1,0 +1,205 @@
+---
+import InteriorsLayout, { BRAND } from '../../layouts/InteriorsLayout.astro';
+import InteriorsPhoto from '../../components/interiors/InteriorsPhoto.astro';
+import QuoteForm from '../../components/interiors/QuoteForm.astro';
+import { site, seo } from '../../config/site';
+import { fetchInteriorsJobs, INTERIORS_ALT } from '../../lib/interiors-photos';
+
+const { leatherArm, chair, stools } = await fetchInteriorsJobs();
+
+const doors = [
+  {
+    title: 'Residential',
+    copy: 'Sofas, chairs, headboards, benches and heirloom pieces. Recover what you love instead of replacing it.',
+    href: '/upholstery/residential/',
+    linkLabel: 'Residential upholstery →',
+    src: chair?.after,
+    alt: INTERIORS_ALT.chair,
+    label: 'residential',
+  },
+  {
+    title: 'Commercial & hospitality',
+    copy: 'Restaurant booths, bar stools, hotel and lodge seating, gym pads. Commercial-grade materials, scheduled around your hours.',
+    href: '/upholstery/commercial/',
+    linkLabel: 'Commercial & hospitality →',
+    src: stools?.after,
+    alt: INTERIORS_ALT.stools,
+    label: 'commercial',
+  },
+  {
+    title: 'Designers & trade',
+    copy: "Working from a spec? Send the drawings and fabric callouts. We'll source to spec or offer equivalents, with stitch samples for client sign-off.",
+    href: '/upholstery/trade/',
+    linkLabel: 'Designers & trade →',
+    src: stools?.before,
+    alt: INTERIORS_ALT.stoolsBefore,
+    label: 'trade',
+  },
+];
+
+const steps = [
+  { title: 'Consultation', copy: 'We look at the piece, in person or from photos, and talk through how it gets used.' },
+  { title: 'Samples', copy: 'Fabric, leather and stitch options in your hands, not on a screen.' },
+  { title: 'Firm quote', copy: 'Materials, labor and timeline in writing before any work starts.' },
+  // TODO(Ryan): add delivery terms to this step.
+  { title: 'Build & delivery', copy: 'Built in our Delta shop.' },
+];
+
+const work = [
+  { src: chair?.after, alt: INTERIORS_ALT.chair, caption: 'Antique chair · After', href: chair?.href },
+  { src: stools?.after, alt: INTERIORS_ALT.stools, caption: 'Stool covers · After', href: stools?.href },
+  { src: chair?.before, alt: INTERIORS_ALT.chairBefore, caption: 'Antique chair · Before', href: chair?.href },
+  { src: stools?.before, alt: INTERIORS_ALT.stoolsBefore, caption: 'Stool covers · In the shop', href: stools?.href },
+];
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  '@id': `${site.url}/upholstery/#service`,
+  name: 'Furniture & commercial upholstery',
+  serviceType: 'Upholstery',
+  brand: { '@type': 'Brand', name: BRAND },
+  description:
+    'Reupholstery for homes, restaurants, hotels and lodges on the Western Slope of Colorado, with fabric and leather sourcing, samples and a firm written quote.',
+  url: `${site.url}/upholstery/`,
+  provider: { '@type': 'LocalBusiness', '@id': seo.businessId, name: site.name, telephone: seo.telephoneE164 },
+  areaServed: site.serviceArea.map((name) => ({ '@type': 'City', name, containedInPlace: { '@type': 'State', name: 'Colorado' } })),
+};
+---
+
+<InteriorsLayout
+  title="Furniture & Commercial Upholstery | Western Slope | Stitchworks Interiors"
+  description="Reupholstery for homes, restaurants, hotels and lodges from Delta to Telluride. Real fabric and leather samples, and a firm quote before anything is cut."
+  canonicalPath="/upholstery/"
+  jsonLd={jsonLd}
+>
+  <!-- HERO -->
+  <section class="si-section si-dark hub-hero">
+    <div class="si-wrap hub-hero-grid">
+      <div>
+        <p class="si-eyebrow">Furniture &amp; commercial upholstery · Western Slope</p>
+        <h1>Upholstery built to be lived on.</h1>
+        <p class="si-lead hub-hero-lead">
+          Reupholstery for homes, restaurants, hotels and lodges from Delta to Telluride. You pick from real fabric and leather samples, see the stitch options, and get a firm quote before anything is cut.
+        </p>
+        <div class="hub-hero-ctas">
+          <a class="si-btn si-btn-brass" href="#quote">Book a consultation</a>
+          <a class="si-btn si-btn-outline" href={site.phoneHref}>{site.phoneDisplay}</a>
+        </div>
+      </div>
+      <figure class="si-frame hub-hero-photo">
+        <InteriorsPhoto src={leatherArm?.after} alt={INTERIORS_ALT.leatherArm} label="hero" loading="eager" sizes="(max-width: 900px) 100vw, 572px" />
+      </figure>
+    </div>
+  </section>
+
+  <!-- THREE DOORS -->
+  <section class="si-section si-light">
+    <div class="si-wrap">
+      <p class="si-eyebrow">What we upholster</p>
+      <h2>Three ways in.</h2>
+      <div class="doors">
+        {doors.map((door) => (
+          <article class="door">
+            <div class="si-frame door-photo">
+              <InteriorsPhoto src={door.src} alt={door.alt} label={door.label} sizes="(max-width: 860px) 100vw, 368px" />
+            </div>
+            <h3>{door.title}</h3>
+            <p>{door.copy}</p>
+            <a class="si-link" href={door.href}>{door.linkLabel}</a>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section class="si-section si-light process" id="process">
+    <div class="si-wrap">
+      <p class="si-eyebrow">Process</p>
+      <h2>How it works.</h2>
+      <ol class="steps">
+        {steps.map((step, i) => (
+          <li>
+            <span class="step-num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+            <h3>{step.title}</h3>
+            <p>{step.copy}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- PORTFOLIO -->
+  <section class="si-section si-alt" id="portfolio">
+    <div class="si-wrap">
+      <div class="work-head">
+        <h2>Recent work</h2>
+        <a class="si-link" href="/portfolio/#furniture">Full portfolio →</a>
+      </div>
+      <ul class="work">
+        {work.map((item) => (
+          <li>
+            <a href={item.href ?? '/portfolio/'}>
+              <span class="si-frame work-photo">
+                <InteriorsPhoto src={item.src} alt={item.alt} label={item.caption} sizes="(max-width: 480px) 100vw, (max-width: 860px) 50vw, 276px" />
+              </span>
+              <span class="work-cap">{item.caption}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <QuoteForm />
+</InteriorsLayout>
+
+<style>
+  .hub-hero-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
+  .hub-hero-lead { margin-top: 24px; }
+  .hub-hero-ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+  .hub-hero-photo { height: 520px; }
+  .hub-hero-photo :global(img) { object-position: 50% 50%; }
+
+  .doors { display: grid; grid-template-columns: repeat(3, 1fr); gap: 36px; margin-top: 48px; }
+  .door-photo { aspect-ratio: 4 / 3; margin-bottom: 22px; }
+  .door-photo :global(img) { object-position: 50% 62%; }
+  .door h3 { margin-bottom: 12px; }
+  .door p { margin-bottom: 16px; color: var(--si-on-light-muted); }
+
+  .process { border-top: 1px solid var(--si-placeholder); }
+  .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 36px; margin: 48px 0 0; padding: 0; list-style: none; }
+  .step-num { display: block; margin-bottom: 14px; font-family: var(--si-mono); font-size: 14px; color: var(--si-brass-text); }
+  .steps h3 { margin-bottom: 10px; }
+  .steps p { color: var(--si-on-light-muted); }
+
+  .work-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 12px 24px; }
+  .work { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin: 44px 0 0; padding: 0; list-style: none; }
+  .work a { display: block; text-decoration: none; }
+  .work-photo { display: block; aspect-ratio: 3 / 4; }
+  .work-cap {
+    display: block;
+    margin-top: 12px;
+    font-family: var(--si-mono);
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--si-on-light-muted);
+  }
+  .work a:hover .work-cap { text-decoration: underline; }
+
+  @media (max-width: 900px) {
+    .hub-hero-grid { grid-template-columns: 1fr; gap: 40px; }
+    .hub-hero-photo { height: auto; aspect-ratio: 4 / 3; }
+  }
+  @media (max-width: 860px) {
+    .doors { grid-template-columns: 1fr; gap: 44px; }
+    .steps { grid-template-columns: repeat(2, 1fr); }
+    .work { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 480px) {
+    .hub-hero-ctas .si-btn { width: 100%; }
+    .steps { grid-template-columns: 1fr; }
+  }
+</style>

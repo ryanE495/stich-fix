@@ -1,0 +1,315 @@
+---
+/**
+ * Stitchworks Interiors: everything under /upholstery/. Same domain, phone and
+ * business as the canvas side, with its own look and nav.
+ *
+ * Deliberately does not import global.css or use Layout.astro, and every token
+ * and rule below hangs off body.si, so styles can't cross in either direction.
+ */
+import '@fontsource/cormorant-garamond/latin-500.css';
+import '@fontsource/cormorant-garamond/latin-600.css';
+import '@fontsource-variable/inter';
+
+// The H1 is the mobile LCP, so its font and the body font start with the HTML.
+import cormorantWoff2 from '@fontsource/cormorant-garamond/files/cormorant-garamond-latin-500-normal.woff2?url';
+import interWoff2 from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
+
+import { site, seo } from '../config/site';
+
+export const BRAND = 'Stitchworks Interiors';
+
+interface Props {
+  title: string;
+  description: string;
+  canonicalPath: string;
+  ogImage?: string;
+  jsonLd?: object | object[];
+  /** Keep a page out of search results. The sitemap filter is separate. */
+  noindex?: boolean;
+  /** Which header link is the current page. */
+  current?: 'residential' | 'commercial';
+}
+
+const { title, description, canonicalPath, ogImage = seo.ogImage, jsonLd, noindex = false, current } = Astro.props;
+
+const canonical = new URL(canonicalPath, site.url).toString();
+const schemas = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
+
+const links = [
+  { href: '/upholstery/residential/', label: 'Residential', key: 'residential' },
+  { href: '/upholstery/commercial/', label: 'Commercial & Hospitality', key: 'commercial' },
+  { href: '/upholstery/#process', label: 'Process', key: 'process' },
+  { href: '/upholstery/#portfolio', label: 'Portfolio', key: 'portfolio' },
+];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script is:inline>document.documentElement.classList.add('js');</script>
+    <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large, max-snippet:-1'} />
+
+    <link rel="preload" href={cormorantWoff2} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={interWoff2} as="font" type="font/woff2" crossorigin />
+
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/x-icon" sizes="32x32" href="/favicon.ico" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="theme-color" content="#1E1A17" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={BRAND} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+
+    {schemas.map((schema) => (
+      <script type="application/ld+json" is:inline set:html={JSON.stringify(schema)} />
+    ))}
+
+    <!-- Microsoft Clarity, started after load and idle, as on the canvas side (see Layout.astro). -->
+    <script is:inline>
+      (function () {
+        function startClarity() {
+          (function(c,l,a,r,i,t,y){
+            c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+            t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+            y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+          })(window, document, "clarity", "script", "wmnroq6gcj");
+        }
+        function whenIdle() {
+          if ('requestIdleCallback' in window) requestIdleCallback(startClarity, { timeout: 4000 });
+          else setTimeout(startClarity, 2000);
+        }
+        if (document.readyState === 'complete') whenIdle();
+        else window.addEventListener('load', whenIdle, { once: true });
+      })();
+    </script>
+  </head>
+  <body class="si">
+    <a class="si-skip" href="#main">Skip to content</a>
+
+    <header class="si-header">
+      <div class="si-wrap si-header-inner">
+        <a class="si-lockup" href="/upholstery/">
+          <span class="si-lockup-name">{BRAND}</span>
+          <span class="si-lockup-by">By Western Slope Stitchworks</span>
+        </a>
+        <nav class="si-nav" aria-label="Stitchworks Interiors">
+          {links.map((link) => (
+            <a href={link.href} aria-current={current === link.key ? 'page' : undefined}>{link.label}</a>
+          ))}
+        </nav>
+        <div class="si-header-actions">
+          <a class="si-back" href="/">← Canvas &amp; gear</a>
+          <a class="si-btn si-btn-brass si-btn-small" href="#quote">Request a quote</a>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <slot />
+    </main>
+
+    <footer class="si-footer">
+      <div class="si-wrap si-footer-inner">
+        <p>{BRAND} — a Western Slope Stitchworks service · Delta, Colorado</p>
+        <a href="/">Canvas, tent &amp; gear repair →</a>
+      </div>
+    </footer>
+  </body>
+</html>
+
+<style is:global>
+  /* Interiors tokens. On body.si only, so nothing reaches the canvas side. */
+  body.si {
+    --si-ink: #1E1A17;
+    --si-footer: #161310;
+    --si-raised: #2C2622;
+    --si-border: #3E3630;
+    /* Spec #4A4038 is 1.48:1 on the raised surface; form fields need 3:1. */
+    --si-input-border: #857A6C;
+    --si-light: #F6F2EC;
+    --si-light-alt: #ECE5DA;
+    --si-placeholder: #E7DFD3;
+    --si-brass: #CFAE76;
+    /* Spec #8C6A35 is 4.45:1 on light and 3.97:1 on the alt band; needs 4.5:1. */
+    --si-brass-text: #7A5C2B;
+    --si-on-dark: #F2ECE3;
+    --si-on-dark-muted: #CBC2B6;
+    --si-on-dark-quiet: #A99E90;
+    --si-on-light-muted: #4E453C;
+    --si-display: 'Cormorant Garamond', 'Cormorant Fallback', 'Times New Roman', serif;
+    --si-sans: 'Inter Variable', system-ui, -apple-system, sans-serif;
+    --si-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+
+    margin: 0;
+    background: var(--si-ink);
+    color: var(--si-on-dark);
+    font-family: var(--si-sans);
+    font-size: 17px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    overflow-wrap: break-word;
+  }
+  /* Keeps wrapping close to Cormorant's narrower letters before it loads. */
+  @font-face {
+    font-family: 'Cormorant Fallback';
+    src: local('Times New Roman'), local('Times');
+    size-adjust: 90%;
+  }
+  .si *, .si *::before, .si *::after { box-sizing: border-box; }
+  .si img { display: block; max-width: 100%; }
+  .si h1, .si h2, .si h3 { font-family: var(--si-display); font-weight: 500; line-height: 1; margin: 0; }
+  .si h1 { font-size: clamp(46px, 6vw, 76px); letter-spacing: -0.015em; text-wrap: balance; }
+  .si h2 { font-size: clamp(38px, 4.6vw, 58px); letter-spacing: -0.01em; text-wrap: balance; }
+  .si h3 { font-size: 30px; font-weight: 600; line-height: 1.1; }
+  /* Zero specificity, so component classes like .si-btn-brass always win. */
+  :where(.si) p { margin: 0; }
+  :where(.si) a { color: inherit; }
+  .si :focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+
+  .si-wrap { max-width: 1200px; margin: 0 auto; padding: 0 28px; }
+  @media (max-width: 480px) { .si-wrap { padding: 0 20px; } }
+
+  .si-section { padding: clamp(64px, 9vw, 108px) 0; }
+  .si-dark { background: var(--si-ink); color: var(--si-on-dark); }
+  .si-light { background: var(--si-light); color: var(--si-ink); }
+  .si-alt { background: var(--si-light-alt); color: var(--si-ink); }
+
+  .si-eyebrow {
+    font-family: var(--si-mono);
+    font-size: 12px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--si-brass-text);
+    margin: 0 0 18px;
+  }
+  .si-dark .si-eyebrow { color: var(--si-brass); }
+
+  .si-lead { font-size: 18px; color: var(--si-on-light-muted); max-width: 60ch; }
+  .si-dark .si-lead { color: var(--si-on-dark-muted); }
+
+  .si-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 16px 26px;
+    border: 1px solid transparent;
+    border-radius: 2px;
+    font-family: var(--si-sans);
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.2;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease;
+  }
+  .si-btn-brass { background: var(--si-brass); color: var(--si-ink); }
+  .si-btn-brass:hover { background: var(--si-on-dark); }
+  .si-btn-outline { border-color: var(--si-brass); color: var(--si-on-dark); background: transparent; }
+  .si-btn-outline:hover { background: var(--si-brass); color: var(--si-ink); }
+  .si-btn-small { padding: 11px 18px; font-size: 15px; }
+
+  .si-link {
+    color: var(--si-brass-text);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  .si-link:hover { text-decoration-thickness: 2px; }
+  .si-dark .si-link { color: var(--si-brass); }
+
+  /* The parent sets the size; the photo fills it. */
+  .si-frame { position: relative; overflow: hidden; background: var(--si-placeholder); margin: 0; }
+  .si-frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .si-placeholder {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    text-align: center;
+    font-family: var(--si-mono);
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--si-on-light-muted);
+  }
+
+  /* A stub for copy that hasn't been written. Loud on purpose. */
+  .si-todo { font-family: var(--si-mono); font-size: 14px; color: #8A1F11; background: #FBEDE2; padding: 10px 14px; }
+
+  .si-skip {
+    position: absolute;
+    left: 12px;
+    top: -60px;
+    z-index: 10;
+    padding: 10px 16px;
+    background: var(--si-brass);
+    color: var(--si-ink);
+    font-weight: 600;
+  }
+  .si-skip:focus { top: 12px; }
+
+  /* ---------- Header ---------- */
+  .si-header { background: var(--si-ink); border-bottom: 1px solid var(--si-border); }
+  .si-header-inner { display: flex; align-items: center; flex-wrap: wrap; gap: 14px 32px; padding-top: 18px; padding-bottom: 18px; }
+  .si-lockup { display: block; text-decoration: none; color: var(--si-on-dark); }
+  .si-lockup-name { display: block; font-family: var(--si-display); font-size: 26px; font-weight: 600; line-height: 1.1; }
+  .si-lockup-by {
+    display: block;
+    margin-top: 3px;
+    font-family: var(--si-mono);
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--si-brass);
+  }
+  .si-nav { display: flex; flex-wrap: wrap; gap: 6px 24px; margin-left: auto; }
+  .si-nav a {
+    padding: 6px 0;
+    font-size: 15px;
+    color: var(--si-on-dark-muted);
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+  }
+  .si-nav a:hover { color: var(--si-on-dark); border-bottom-color: var(--si-brass); }
+  .si-nav a[aria-current='page'] { color: var(--si-on-dark); border-bottom-color: var(--si-brass); }
+  .si-header-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 18px; }
+  .si-back { padding: 6px 0; font-size: 13px; color: var(--si-on-dark-quiet); text-decoration: none; white-space: nowrap; }
+  .si-back:hover { color: var(--si-on-dark); text-decoration: underline; }
+  @media (max-width: 1080px) {
+    .si-nav { order: 3; width: 100%; margin-left: 0; }
+    .si-header-actions { margin-left: auto; }
+  }
+  @media (max-width: 520px) {
+    .si-header-actions { margin-left: 0; width: 100%; justify-content: space-between; }
+    .si-nav { gap: 2px 18px; }
+  }
+
+  /* ---------- Footer ---------- */
+  .si-footer { background: var(--si-footer); color: var(--si-on-dark-quiet); padding: 36px 0; font-size: 14px; }
+  .si-footer-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 32px; }
+  .si-footer a { color: var(--si-brass); font-weight: 600; }
+</style>

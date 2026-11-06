@@ -32,7 +32,6 @@ const { active } = Astro.props;
     </a>
 
     <div class="nav-links">
-      <a href="/" class={active === 'home' ? 'active' : ''}>Home</a>
       <a href="/services/" class={active === 'services' ? 'active' : ''}>Services &amp; Pricing</a>
       <a href="/mail-in-repair/" class={active === 'mail-in' ? 'active' : ''}>Mail-In Repair</a>
       <div class={`nav-dropdown ${active === 'custom-builds' ? 'active' : ''}`}>
@@ -60,6 +59,7 @@ const { active } = Astro.props;
           </ul>
         </div>
       </div>
+      <a href="/upholstery/" class={active === 'upholstery' ? 'active' : ''}>Upholstery</a>
       <a href="/portfolio/" class={active === 'portfolio' ? 'active' : ''}>Portfolio</a>
       <div class={`nav-dropdown ${active === 'service-areas' ? 'active' : ''}`}>
         <button

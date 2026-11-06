@@ -1,0 +1,24 @@
+---
+/**
+ * A photo for an Interiors page, or a labeled placeholder when there isn't one.
+ * The parent's .si-frame owns the size and crop.
+ */
+import PortfolioPhoto from '../PortfolioPhoto.astro';
+
+interface Props {
+  src?: string | null;
+  alt: string;
+  sizes: string;
+  /** Shown in the placeholder when there's no photo. */
+  label: string;
+  loading?: 'lazy' | 'eager';
+}
+
+const { src, alt, sizes, label, loading = 'lazy' } = Astro.props;
+---
+
+{src ? (
+  <PortfolioPhoto src={src} alt={alt} sizes={sizes} loading={loading} />
+) : (
+  <span class="si-placeholder">Photo needed: {label}</span>
+)}

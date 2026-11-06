@@ -108,6 +108,17 @@ export function slugify(text: string): string {
 }
 
 /**
+ * Jobs that count as furniture for the portfolio's Furniture filter. The
+ * upholstery_seats category also holds ATV, snowmobile and camper seats, so
+ * this is a hand-kept list. Add a new furniture job's slug prefix here.
+ */
+const FURNITURE_SLUG_PREFIXES = ['antique-chair', 'stool-covers', 'leather-rolled-arm'];
+
+export function isFurniture(item: { slug: string }): boolean {
+  return FURNITURE_SLUG_PREFIXES.some((prefix) => item.slug.startsWith(prefix));
+}
+
+/**
  * Build deterministic, collision-safe slugs for a list of items. When two
  * titles slugify to the same string, the second one onward gets a short
  * id-fragment suffix so URLs stay unique.

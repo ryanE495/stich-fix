@@ -1,0 +1,264 @@
+---
+/**
+ * "Tell us about the piece." The quote form on every Interiors page. Saves to
+ * the same place as mail-in requests, tagged source = 'upholstery', so it shows
+ * in the admin app's Repairs tab. See src/lib/upholstery/submit.ts.
+ */
+import { site } from '../../config/site';
+import { getPublicSupabaseConfig } from '../../lib/supabase-public-config';
+
+const supabase = getPublicSupabaseConfig();
+
+const projectTypes = [
+  { value: 'residential', label: 'Residential furniture' },
+  { value: 'restaurant_bar', label: 'Restaurant or bar' },
+  { value: 'hotel_lodge', label: 'Hotel or lodge' },
+  { value: 'designer_trade', label: 'Designer or trade' },
+  { value: 'other', label: 'Other' },
+];
+---
+
+<section class="si-section si-dark" id="quote">
+  <div class="si-wrap quote-grid">
+    <div>
+      <p class="si-eyebrow">Start a project</p>
+      <h2>Tell us about the piece.</h2>
+      <p class="si-lead quote-lead">
+        A few photos and dimensions get you a ballpark. We'll follow up by phone to talk materials and set up samples.
+      </p>
+      <a class="quote-phone" href={site.phoneHref}>{site.phoneDisplay}</a>
+    </div>
+
+    <div
+      data-quote
+      data-phone={site.phoneDisplay}
+      data-supabase-url={supabase?.url}
+      data-supabase-anon-key={supabase?.anonKey}
+    >
+      <form class="quote-form" novalidate data-quote-form>
+        <div class="field">
+          <label for="q-name">Name</label>
+          <input id="q-name" name="contact_name" type="text" autocomplete="name" maxlength="200" required />
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="q-phone">Phone</label>
+            <input id="q-phone" name="contact_phone" type="tel" autocomplete="tel" maxlength="40" required />
+          </div>
+          <div class="field">
+            <label for="q-email">Email <span class="optional">(optional)</span></label>
+            <input id="q-email" name="contact_email" type="email" autocomplete="email" maxlength="254" />
+          </div>
+        </div>
+        <div class="field">
+          <label for="q-type">Project type</label>
+          <select id="q-type" name="project_type" required>
+            <option value="">Choose one</option>
+            {projectTypes.map((t) => <option value={t.value}>{t.label}</option>)}
+          </select>
+        </div>
+        <div class="field">
+          <label for="q-message">Message</label>
+          <textarea id="q-message" name="message" rows="5" maxlength="4000"></textarea>
+        </div>
+        <div class="field">
+          <label for="q-photos">Photos <span class="optional">(up to 3, optional)</span></label>
+          <input id="q-photos" name="photos" type="file" accept="image/*,.heic,.heif" multiple />
+        </div>
+        {/* Real people never see or fill this. */}
+        <div class="hp" aria-hidden="true">
+          <label for="q-website">Leave this empty</label>
+          <input id="q-website" name="website" type="text" tabindex="-1" autocomplete="off" />
+        </div>
+        <p class="form-error" role="alert" data-quote-error hidden></p>
+        <button class="si-btn si-btn-brass" type="submit" data-quote-submit>Send request</button>
+        <noscript>
+          <p class="form-note">This form needs JavaScript. Call or text {site.phoneDisplay} instead.</p>
+        </noscript>
+      </form>
+
+      <div class="form-done" role="status" tabindex="-1" data-quote-done hidden>
+        <h3>Thanks. We've got it.</h3>
+        <p>Your request number is <strong data-quote-number></strong>. We'll call you to talk materials and set up samples.</p>
+        <p data-quote-photo-note hidden>Not all of your photos came through. We'll ask for them when we talk.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .quote-grid { display: grid; grid-template-columns: 1fr 1.1fr; gap: 64px; align-items: start; }
+  .quote-lead { margin-top: 22px; }
+  .quote-phone {
+    display: inline-block;
+    margin-top: 26px;
+    font-family: var(--si-mono);
+    font-size: 20px;
+    color: var(--si-brass);
+    text-decoration: none;
+  }
+  .quote-phone:hover { text-decoration: underline; }
+
+  .quote-form, .form-done { background: var(--si-raised); border: 1px solid var(--si-border); padding: 32px; }
+  .field { margin-bottom: 20px; min-width: 0; }
+  .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0 18px; }
+  label { display: block; margin-bottom: 7px; font-size: 14px; font-weight: 600; color: var(--si-on-dark); }
+  .optional { font-weight: 400; color: var(--si-on-dark-quiet); }
+  input, select, textarea {
+    display: block;
+    width: 100%;
+    min-height: 46px;
+    padding: 11px 12px;
+    background: var(--si-ink);
+    border: 1px solid var(--si-input-border);
+    border-radius: 2px;
+    color: var(--si-on-dark);
+    font-family: var(--si-sans);
+    /* 16px stops iOS zooming the page when a field gets focus. */
+    font-size: 16px;
+  }
+  textarea { resize: vertical; }
+  input[type='file'] { padding: 9px; color: var(--si-on-dark-muted); font-size: 14px; }
+  input[type='file']::file-selector-button {
+    margin-right: 12px;
+    padding: 6px 12px;
+    background: transparent;
+    border: 1px solid var(--si-brass);
+    border-radius: 2px;
+    color: var(--si-on-dark);
+    font-family: var(--si-sans);
+    font-weight: 600;
+    cursor: pointer;
+  }
+  input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px solid var(--si-brass); outline-offset: 1px; }
+  [aria-invalid='true'] { border-color: #F2A68F; }
+
+  .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+  .form-error { margin: 0 0 16px; padding: 10px 12px; border: 1px solid #F2A68F; color: #F9C9BA; font-size: 15px; }
+  .form-error[hidden] { display: none; }
+  .form-note { margin-top: 14px; font-size: 14px; color: var(--si-on-dark-muted); }
+  button[disabled] { opacity: 0.7; cursor: progress; }
+  .form-done { outline: none; }
+  .form-done[hidden] { display: none; }
+  .form-done h3 { margin-bottom: 14px; }
+  .form-done p { color: var(--si-on-dark-muted); }
+  .form-done p + p { margin-top: 12px; }
+  .form-done p[hidden] { display: none; }
+  .form-done strong { color: var(--si-brass); font-family: var(--si-mono); font-weight: 400; }
+
+  @media (max-width: 900px) {
+    .quote-grid { grid-template-columns: 1fr; gap: 40px; }
+  }
+  @media (max-width: 520px) {
+    .field-row { grid-template-columns: 1fr; }
+    .quote-form, .form-done { padding: 22px 18px; }
+    button[type='submit'] { width: 100%; }
+  }
+</style>
+
+<script>
+  import { SubmitError } from '../../lib/mail-in/submit';
+  import { MAX_PHOTOS, submitUpholsteryRequest } from '../../lib/upholstery/submit';
+
+  const root = document.querySelector<HTMLElement>('[data-quote]');
+  const form = root?.querySelector<HTMLFormElement>('[data-quote-form]');
+  if (root && form) {
+    const startedAt = Date.now();
+    const phone = root.dataset.phone ?? '';
+    const target =
+      root.dataset.supabaseUrl && root.dataset.supabaseAnonKey
+        ? { url: root.dataset.supabaseUrl, anonKey: root.dataset.supabaseAnonKey }
+        : null;
+    // Kept across retries, so a retry can't create a second request.
+    const submissionId = crypto.randomUUID();
+
+    const errorBox = root.querySelector<HTMLElement>('[data-quote-error]')!;
+    const done = root.querySelector<HTMLElement>('[data-quote-done]')!;
+    const button = root.querySelector<HTMLButtonElement>('[data-quote-submit]')!;
+    const field = <T extends Element>(name: string) => form.elements.namedItem(name) as unknown as T;
+    const photosInput = field<HTMLInputElement>('photos');
+
+    const clearErrors = () => {
+      errorBox.hidden = true;
+      form.querySelectorAll('[aria-invalid]').forEach((el) => el.removeAttribute('aria-invalid'));
+    };
+    const showError = (message: string, fieldName?: string) => {
+      errorBox.textContent = message;
+      errorBox.hidden = false;
+      const el = fieldName ? field<HTMLElement>(fieldName) : null;
+      if (el && 'focus' in el) {
+        el.setAttribute('aria-invalid', 'true');
+        el.focus();
+      }
+    };
+
+    /** The same rules the database enforces, so most mistakes never leave the page. */
+    const validate = (): boolean => {
+      const value = (name: string) => field<HTMLInputElement>(name).value.trim();
+      if (!value('contact_name')) { showError('Enter your name.', 'contact_name'); return false; }
+      if (![10, 11].includes(value('contact_phone').replace(/\D/g, '').length)) {
+        showError('Enter a 10-digit phone number with the area code.', 'contact_phone');
+        return false;
+      }
+      const email = value('contact_email');
+      if (email && !/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(email)) {
+        showError('That email address looks incomplete.', 'contact_email');
+        return false;
+      }
+      if (!value('project_type')) { showError('Choose a project type.', 'project_type'); return false; }
+      if ((photosInput.files?.length ?? 0) > MAX_PHOTOS) {
+        showError(`Choose up to ${MAX_PHOTOS} photos.`, 'photos');
+        return false;
+      }
+      return true;
+    };
+
+    const failureMessage = (err: unknown): { message: string; field?: string } => {
+      const failure = err instanceof SubmitError ? err.failure : null;
+      if (failure?.kind === 'rejected') return { message: failure.message, field: failure.field };
+      if (failure?.kind === 'network') {
+        return { message: `That didn't send, and it looks like a connection problem. Your answers are still here, so try again, or call or text ${phone}.` };
+      }
+      return { message: `That didn't send. Please call or text ${phone} and we'll take it from there.` };
+    };
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      clearErrors();
+      if (!validate()) return;
+
+      const value = (name: string) => field<HTMLInputElement>(name).value;
+      const label = button.textContent;
+      button.disabled = true;
+      button.textContent = 'Sending…';
+      try {
+        const result = await submitUpholsteryRequest(
+          target,
+          {
+            contact_name: value('contact_name'),
+            contact_phone: value('contact_phone'),
+            contact_email: value('contact_email'),
+            project_type: value('project_type'),
+            message: value('message'),
+            website: value('website'),
+            form_elapsed_ms: Date.now() - startedAt,
+            client_submission_id: submissionId,
+          },
+          Array.from(photosInput.files ?? []),
+        );
+        root.querySelector('[data-quote-number]')!.textContent = result.requestNumber;
+        root.querySelector<HTMLElement>('[data-quote-photo-note]')!.hidden = result.photoFailures === 0;
+        form.hidden = true;
+        done.hidden = false;
+        done.focus();
+      } catch (err) {
+        const { message, field: fieldName } = failureMessage(err);
+        const known = fieldName && form.elements.namedItem(fieldName) ? fieldName : undefined;
+        showError(message, known);
+      } finally {
+        button.disabled = false;
+        button.textContent = label;
+      }
+    });
+  }
+</script>

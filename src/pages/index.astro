@@ -10,6 +10,7 @@ import { site, seo } from '../config/site';
 import { fetchPublishedPortfolio, fetchRecentPortfolio, withSlugs } from '../lib/portfolio';
 import AreasServed from '../components/AreasServed.astro';
 import MailInCallout from '../components/MailInCallout.astro';
+import { homeUpholsteryCards, UPHOLSTERY_HUB } from '../config/upholstery';
 
 // Hero plate: Ryan's pick for the strongest before/after in the portfolio.
 const PORTFOLIO_IMAGES = 'https://bswmrfxdadcmuyhmsagv.supabase.co/storage/v1/object/public/stitchworks-portfolio-images';
@@ -36,6 +37,10 @@ const serviceCardPhotos = {
   raft: cardPhoto('nrs-raft-bag-zipper-replacement'),
   commercial: cardPhoto('antique-chair-seat-rebuild-with-new-foam-welt-cord'),
 };
+// "Seats, booths & cushions" cards. Real jobs only; a card with no matching
+// published job shows text only.
+const upholsteryCards = homeUpholsteryCards.map((c) => ({ ...c, photo: c.photoSlug ? cardPhoto(c.photoSlug) : null }));
+
 for (const [card, photo] of Object.entries(serviceCardPhotos)) {
   if (!photo) console.warn(`[home] no portfolio photo found for the ${card} service card`);
 }
@@ -56,7 +61,7 @@ const jsonLd = {
   '@id': seo.businessId,
   name: site.name,
   alternateName: 'WSS',
-  description: "Heavy-duty gear, canvas, and upholstery repair on Colorado's Western Slope. Industrial sewing for outfitters, guides, hunters, rafters, and commercial accounts.",
+  description: "Upholstery and heavy-duty canvas repair on Colorado's Western Slope: restaurant booths, bar stools, UTV, snowmobile, boat and RV seats, cushions, gym pads, wall tents and tipis. Industrial sewing for restaurants, gyms, outfitters, hunters and rafters.",
   url: `${site.url}/`,
   telephone: seo.telephoneE164,
   priceRange: '$$',
@@ -117,10 +122,17 @@ const jsonLd = {
       },
       {
         '@type': 'OfferCatalog',
-        name: 'Commercial & Upholstery',
+        name: 'Upholstery',
         itemListElement: [
-          { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Gym equipment re-upholstery' } },
-          { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Restaurant booth and bar stool re-cover' } },
+          { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Restaurant booth and bar stool reupholstery' } },
+          { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Gym equipment pad reupholstery' } },
+          { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'RV and camper cushion reupholstery' } },
+        ],
+      },
+      {
+        '@type': 'OfferCatalog',
+        name: 'Commercial Canvas',
+        itemListElement: [
           { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Commercial awning and canvas repair' } },
           { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Firehouse gear repair' } },
         ],
@@ -133,8 +145,8 @@ const jsonLd = {
 
 <Layout
   active="home"
-  title="Canvas, Tent & Gear Repair – Delta, CO | Stitchworks"
-  description="Wall tents, tipis, tarps, and seats repaired on the Western Slope. Text a photo for a quote in 24 hrs. Pickup across the Western Slope."
+  title="Upholstery & Canvas Repair in Delta & Montrose, CO | Stitchworks"
+  description="Upholstery and canvas repair on the Western Slope: restaurant booths, bar stools, RV and UTV seats, cushions, wall tents and tipis. Text a photo for a 24-hour quote."
   canonicalPath="/"
   jsonLd={jsonLd}
 >
@@ -148,12 +160,13 @@ const jsonLd = {
         <span class="dot"></span>
         <span>Est. On The Western Slope</span>
       </div>
-      <h1 data-hero-in style="--hero-delay: 0.18s">Canvas &amp; heavy-duty gear repair <em>on the Western Slope.</em></h1>
+      <h1 data-hero-in style="--hero-delay: 0.18s">Upholstery &amp; heavy-duty canvas repair <em>on the Western Slope</em></h1>
       <div class="hero-lower" data-hero-in data-seam style="--hero-delay: 0.34s">
         <div>
           <p class="hero-sub">
-            <a href="/services/canvas-tent-repair/">Wall tents and tipis</a>, rafts, UTV seats, commercial canvas — if it's stitched and you broke it, I can probably fix it. Based in Delta. Serving Montrose, Grand Junction, Ouray, Telluride, and everywhere in between.
+            <a href="/upholstery/">Restaurant booths, bar stools, seats and cushions</a> — plus the <a href="/services/canvas-tent-repair/">tents, tipis and canvas</a> I've always fixed.
           </p>
+          <p class="hero-pickup">Based in Delta. {site.pickupTerms}</p>
           <div class="hero-ctas">
             <a href={site.phoneHref} class="btn">Call or Text&nbsp;&nbsp;→&nbsp;{site.phoneDisplay}</a>
             <a href="/contact/" class="btn btn-secondary">Send a photo of the damage →</a>
@@ -176,6 +189,8 @@ const jsonLd = {
   <div class="marquee">
     <div class="marquee-track">
       <div class="marquee-group">
+        <span>Restaurant booths</span><span class="sep">✦</span>
+        <span>Bar stools</span><span class="sep">✦</span>
         <span>Tipi patches</span><span class="sep">✦</span>
         <span>Wall tents</span><span class="sep">✦</span>
                 <span>Frame bags</span><span class="sep">✦</span>
@@ -188,6 +203,8 @@ const jsonLd = {
         <span>Canvas, webbing, heavy vinyl</span><span class="sep">✦</span>
       </div>
       <div class="marquee-group" aria-hidden="true">
+        <span>Restaurant booths</span><span class="sep">✦</span>
+        <span>Bar stools</span><span class="sep">✦</span>
         <span>Tipi patches</span><span class="sep">✦</span>
         <span>Wall tents</span><span class="sep">✦</span>
                 <span>Frame bags</span><span class="sep">✦</span>
@@ -313,6 +330,32 @@ const jsonLd = {
           </div>
           <span class="service-link">See pricing →</span>
         </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- UPHOLSTERY -->
+  <section class="uph" data-seam>
+    <div class="wrap">
+      <div class="services-head" data-reveal>
+        <div>
+          <div class="section-num">§ Upholstery</div>
+          <h2 style="margin-top:16px">Seats, booths &amp; cushions</h2>
+        </div>
+        <div class="services-head-right">
+          Same shop, same machine, same standard as the canvas work. <a class="uph-all" href={UPHOLSTERY_HUB}>All upholstery &rarr;</a>
+        </div>
+      </div>
+      <!-- PHOTO NEEDED: booth or stool (Booths & bar stools card) and a gym pad (Gym pads card), Ryan's own work. Add the job to the portfolio and set its photoSlug in src/config/upholstery.ts. -->
+      <div class="uph-cards" data-reveal style="--reveal-delay: 140ms">
+        {upholsteryCards.map((c) => (
+          <a class="service-card uph-card" href={c.href}>
+            <div class="service-media" aria-hidden="true">{c.photo && <PortfolioPhoto src={c.photo.src} alt="" sizes="(max-width: 900px) 100vw, (max-width: 1180px) 25vw, 295px" />}</div>
+            <h3>{c.title}</h3>
+            <p>{c.body}</p>
+            <span class="service-link">See upholstery →</span>
+          </a>
+        ))}
       </div>
     </div>
   </section>
@@ -490,6 +533,7 @@ const jsonLd = {
   .hero-sub { margin: 0; font-size: 19px; line-height: 1.55; max-width: 46ch; color: var(--ink); }
   .hero-sub a { color: inherit; text-decoration: none; border-bottom: 1px solid var(--rule-strong); }
   .hero-sub a:hover { color: var(--rust); border-bottom-color: var(--rust); }
+  .hero-pickup { margin: 14px 0 0; font-size: 15px; line-height: 1.5; color: var(--muted); max-width: 52ch; }
   .hero-ctas { margin-top: 28px; display: flex; gap: 14px; flex-wrap: wrap; }
 
   .marquee {
@@ -653,6 +697,27 @@ const jsonLd = {
     color: var(--charcoal); text-decoration: none;
     border-bottom: 1px solid var(--charcoal);
     align-self: flex-start; padding-bottom: 2px;
+  }
+
+  .uph { padding: 80px 0 90px; border-top: 2px solid var(--charcoal); background: var(--canvas-light); }
+  .uph-all { color: var(--charcoal); border-bottom: 1px solid var(--charcoal); text-decoration: none; white-space: nowrap; }
+  .uph-all:hover { color: var(--rust); border-bottom-color: var(--rust); }
+  .uph-cards {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    border-top: 1px solid var(--rule-strong);
+    border-bottom: 1px solid var(--rule-strong);
+  }
+  .uph-card { min-height: 0; padding: 28px 24px 32px; }
+  .uph-card h3 { font-size: 24px; }
+  @media (max-width: 1100px) {
+    .uph-cards { grid-template-columns: repeat(2, 1fr); }
+    .uph-card:nth-child(2n) { border-right: none; }
+    .uph-card:nth-child(-n+2) { border-bottom: 1px solid var(--rule-strong); }
+  }
+  @media (max-width: 640px) {
+    .uph-cards { grid-template-columns: 1fr; }
+    .uph-card { border-right: none; border-bottom: 1px solid var(--rule-strong); }
+    .uph-card:last-child { border-bottom: none; }
   }
 
   .trust { padding: 90px 0; background: var(--canvas-light); }

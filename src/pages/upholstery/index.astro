@@ -1,0 +1,233 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import HeroPicture from '../../components/HeroPicture.astro';
+import { site, seo } from '../../config/site';
+import { HERO } from '../../data/service-areas';
+import { fetchPublishedPortfolio, withSlugs } from '../../lib/portfolio';
+import { upholsteryCards, upholsteryPrices, UPHOLSTERY_COST } from '../../config/upholstery';
+import '../../styles/upholstery.css';
+
+const canonicalPath = '/upholstery/';
+
+// Hero: a real seat job from the portfolio (Ryan's own work), falling back to
+// the workshop photo if it's unpublished.
+const portfolio = withSlugs(await fetchPublishedPortfolio());
+const heroJob = portfolio.find((p) => p.slug === 'atv-seat-re-upholstery-full-restoration-from-bare-foam' && p.after_image_url);
+const heroImage = heroJob?.after_image_url ?? HERO.sewing;
+const heroAlt = heroJob
+  ? `${heroJob.title}, reupholstered by Western Slope Stitchworks in Delta, CO`
+  : 'Industrial sewing machine in the Western Slope Stitchworks shop';
+
+const shortPrices = upholsteryPrices.filter((p) => p.short);
+
+const steps = [
+  'Text a photo and rough dimensions.',
+  'Quote back within 24 hours.',
+  'Pickup (free in Montrose, Olathe and Delta) or drop-off at the shop.',
+  'Most jobs back in 3–7 days. Big commercial jobs scheduled in batches.',
+];
+
+const faqs = [
+  { q: 'Do you match existing vinyl colors?', a: 'I can usually get very close with commercial vinyl lines. Bring a seat or send a clear photo in daylight.' },
+  { q: 'Do you replace foam?', a: 'Yes. If the foam is flat or crumbling, new vinyl over it won’t last, so I’ll quote foam separately and tell you if you need it.' },
+  { q: 'Can you work around restaurant hours?', a: 'Yes. Batches of seats, early pickups, quick returns.' },
+  { q: 'Do you come to Grand Junction?', a: 'Yes, with a route fee. The route fee is waived on jobs over $500.' },
+  { q: 'Is the vinyl fire-rated?', a: 'Available on request. Tell me if your building requires it.' },
+];
+
+const towns = ['Montrose', 'Delta', 'Olathe', 'Grand Junction', 'Ridgway', 'Ouray'];
+
+// schema.org has no Upholsterer type, so this stays a LocalBusiness with the
+// upholstery services listed as offers.
+const businessJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'LocalBusiness',
+  '@id': seo.businessId,
+  name: site.name,
+  description: 'Commercial and powersports upholstery on the Western Slope: restaurant booths, bar stools, RV, boat, UTV and snowmobile seats, cushions and gym pads.',
+  url: `${site.url}${canonicalPath}`,
+  telephone: seo.telephoneE164,
+  priceRange: '$$',
+  image: seo.ogImage,
+  logo: seo.logoImage,
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: 'Delta',
+    addressRegion: 'CO',
+    postalCode: seo.postalCode,
+    addressCountry: 'US',
+  },
+  geo: { '@type': 'GeoCoordinates', latitude: seo.geo.latitude, longitude: seo.geo.longitude },
+  areaServed: towns.map((t) => ({ '@type': 'City', name: `${t}, CO` })),
+  hasOfferCatalog: {
+    '@type': 'OfferCatalog',
+    name: 'Upholstery',
+    itemListElement: upholsteryCards.map((c) => ({
+      '@type': 'Offer',
+      itemOffered: {
+        '@type': 'Service',
+        name: c.title,
+        serviceType: 'Upholstery',
+        description: c.body,
+        url: `${site.url}${c.href}`,
+        provider: { '@id': seo.businessId },
+        areaServed: towns.map((t) => ({ '@type': 'City', name: `${t}, CO` })),
+      },
+    })),
+  },
+};
+
+const faqJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((f) => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: { '@type': 'Answer', text: f.a },
+  })),
+};
+---
+
+<Layout
+  active="upholstery"
+  title="Upholstery Shop in Delta & Montrose, CO | Western Slope Stitchworks"
+  description="Commercial and powersports upholstery on the Western Slope: restaurant booths, bar stools, RV, boat and UTV seats, cushions and gym pads. Free pickup in Montrose & Delta."
+  canonicalPath={canonicalPath}
+  jsonLd={[businessJsonLd, faqJsonLd]}
+>
+  <!-- HERO -->
+  <section class="uh-head">
+    <div class="wrap">
+      <div class="section-num">§ Upholstery · Western Slope</div>
+      <h1>Upholstery in <em>Delta &amp; Montrose, Colorado</em></h1>
+      <div class="uh-head-grid">
+        <div>
+          <p class="uh-lead">I recover the stuff people sit on hard: restaurant booths, bar stools, UTV and snowmobile seats, boat and RV cushions, and gym pads. Same shop, same machines and same standard as my canvas work — commercial-grade vinyl, new foam where it needs it, and seams that hold up to daily use.</p>
+          <p class="uh-lead">Text a photo to <a href={site.phoneHref}>{site.phoneDisplay}</a> and I'll get a quote back within 24 hours.</p>
+          <div class="uh-ctas">
+            <a href={site.phoneHref} class="btn">Text a photo to {site.phoneDisplay}</a>
+            <a href={UPHOLSTERY_COST} class="btn btn-secondary">See upholstery pricing &rarr;</a>
+          </div>
+          <p class="uh-pickup">{site.pickupTerms}</p>
+        </div>
+        <div>
+          <!-- PHOTO NEEDED: booth or stool, Ryan's own work. Swap it in here once it's in the portfolio; the ATV seat stays until then. -->
+          <div class="uh-frame">
+            <HeroPicture
+              src={heroImage}
+              width={1280}
+              height={1024}
+              widths={[480, 768, 1280]}
+              sizes="(max-width: 960px) 100vw, (max-width: 1180px) 45vw, 540px"
+              alt={heroAlt}
+              fetchpriority="high"
+            />
+          </div>
+          <div class="uh-caption">
+            {heroJob ? <a href={`/portfolio/${heroJob.slug}/`}>Plate 01 / ATV seat, rebuilt</a> : <span>Plate 01 / Workshop</span>}
+            <span>{site.location}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHAT I UPHOLSTER -->
+  <section class="uh-section">
+    <div class="wrap">
+      <div class="uh-section-head">
+        <div class="section-num">§ 01 — The Work</div>
+        <h2>What I upholster</h2>
+      </div>
+      <ul class="uh-cards">
+        {upholsteryCards.map((c, i) => (
+          <li>
+            <a href={c.href}>
+              <span class="uh-card-num">{String(i + 1).padStart(2, '0')} / Upholstery</span>
+              <h3>{c.title}</h3>
+              <p>{c.body}</p>
+              <span class="uh-card-link">{c.href.startsWith('/portfolio/') ? 'See the job →' : 'See details →'}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- COMMERCIAL -->
+  <section class="uh-section alt">
+    <div class="wrap uh-prose">
+      <div class="section-num">§ 02 — Commercial</div>
+      <h2>For restaurants, bars, hotels and gyms</h2>
+      <p>Torn booths make a dining room look tired, and you can't lose tables on a Friday night. I work in batches — a few seats at a time, picked up and returned around your schedule — so your floor stays open. Commercial vinyl, matched as close as possible to what you have, or a full color change if you're ready for one.</p>
+      <p><a class="uh-more" href="/services/restaurant-booth-barstool-recover/">Booth &amp; bar stool reupholstery &rarr;</a></p>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section class="uh-section">
+    <div class="wrap">
+      <div class="uh-section-head">
+        <div class="section-num">§ 03 — Pricing</div>
+        <h2>Pricing</h2>
+      </div>
+      <table class="uh-table">
+        <thead><tr><th scope="col">Item</th><th scope="col">Price range</th></tr></thead>
+        <tbody>
+          {shortPrices.map((p) => (
+            <tr><td>{p.item}</td><td>{p.price}</td></tr>
+          ))}
+        </tbody>
+      </table>
+      <p class="uh-small">{site.priceNote}</p>
+      <a class="uh-more" href={UPHOLSTERY_COST}>See full upholstery pricing &rarr;</a>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="uh-section alt">
+    <div class="wrap">
+      <div class="uh-section-head">
+        <div class="section-num">§ 04 — Process</div>
+        <h2>How it works</h2>
+      </div>
+      <ol class="uh-steps">
+        {steps.map((s, i) => (
+          <li><span class="n">{String(i + 1).padStart(2, '0')}</span><p>{s}</p></li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="uh-section">
+    <div class="wrap">
+      <div class="uh-section-head">
+        <div class="section-num">§ 05 — Questions</div>
+        <h2>Upholstery FAQ</h2>
+      </div>
+      <ul class="uh-faq">
+        {faqs.map((f) => (
+          <li>
+            <h3>{f.q}</h3>
+            <p>{f.a}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="uh-cta">
+    <div class="wrap">
+      <div class="section-num">§ Next Step</div>
+      <h2>Text a photo to <em>{site.phoneDisplay}</em> — quote back in 24 hours.</h2>
+      <p>Send a photo of the seat, booth or cushion and rough dimensions. I'll come back with a real number and a turnaround date. No estimate fee.</p>
+      <div class="uh-cta-row">
+        <a href={site.phoneHref} class="btn">Call or Text {site.phoneDisplay}</a>
+        <a href="/contact/" class="btn btn-secondary">Use the contact form &rarr;</a>
+      </div>
+      <div class="uh-cta-small">{site.hours} · {site.location}</div>
+    </div>
+  </section>
+</Layout>

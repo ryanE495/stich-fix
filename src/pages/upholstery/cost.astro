@@ -1,0 +1,152 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { site } from '../../config/site';
+import { upholsteryPrices, UPHOLSTERY_HUB, BOOTH_PAGE } from '../../config/upholstery';
+import '../../styles/upholstery.css';
+
+const canonicalPath = '/upholstery/cost/';
+
+const factors = [
+  { name: 'Vinyl vs. fabric', body: 'Commercial vinyl is the standard for booths, stools, seats and pads. Specialty or marine-grade material costs more.' },
+  { name: 'Foam replacement', body: 'If the foam is flat or crumbling, it gets replaced and quoted on top of the cover.' },
+  { name: 'Piping and tufting', body: 'Welt cord, channels, tufting and multi-panel patterns take more sewing time than a plain cover.' },
+  { name: 'Number of pieces', body: 'Batches are cheaper per seat. A row of booths or a full set of stools costs less per piece than one at a time.' },
+  { name: 'Pickup outside the free zone', body: 'Pickup and drop-off are free in Montrose, Olathe and Delta. Elsewhere on the Western Slope there’s a small route fee.' },
+];
+
+const faqs = [
+  { q: 'How much does it cost to reupholster a booth?', a: 'Booth seats run $250–$400 per seat section, and booth backs $150–$300. New foam is quoted per piece, about $40–$100, and batches of seats cost less per seat. Text a photo for a firm quote.' },
+  { q: 'How much to recover a bar stool?', a: 'Bar stool seats run $75–$125 each for the seat only, with new foam extra if it’s needed. A full set done together costs less per stool.' },
+  { q: 'Is it cheaper to reupholster or replace?', a: 'Usually reupholstering, as long as the frame or base is solid. Commercial booths and stools are built to outlast several covers. If the frame is cracked or the base is done, I’ll tell you, and buying new may be the better call.' },
+];
+
+const faqJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((f) => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: { '@type': 'Answer', text: f.a },
+  })),
+};
+---
+
+<Layout
+  active="upholstery"
+  title="How Much Does Reupholstery Cost? Western Slope Prices | Stitchworks"
+  description="Real prices for booth, bar stool, seat, cushion and gym pad reupholstery in Montrose, Delta and Grand Junction, CO. Text a photo for an exact quote."
+  canonicalPath={canonicalPath}
+  jsonLd={faqJsonLd}
+  breadcrumbs={[{ name: 'Upholstery', path: UPHOLSTERY_HUB }]}
+>
+  <!-- HERO -->
+  <section class="uh-head">
+    <div class="wrap">
+      <a class="uh-more" style="margin-top:0" href={UPHOLSTERY_HUB}>&larr; Upholstery</a>
+      <div class="section-num" style="margin-top:28px">§ Upholstery Pricing</div>
+      <h1>What does reupholstery cost <em>on the Western Slope?</em></h1>
+      <div class="uh-head-grid">
+        <div>
+          <p class="uh-lead">Most shops won't put a number online. I will. These are the ranges I actually quote — your exact price depends on size, how many pieces, and whether the foam needs replacing.</p>
+          <div class="uh-ctas">
+            <a href={site.phoneHref} class="btn">Text a photo to {site.phoneDisplay}</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICE TABLE -->
+  <section class="uh-section">
+    <div class="wrap">
+      <div class="uh-section-head">
+        <div class="section-num">§ 01 — Prices</div>
+        <h2>Price ranges</h2>
+      </div>
+      <table class="uh-table">
+        <thead><tr><th scope="col">Item</th><th scope="col">Price range</th></tr></thead>
+        <tbody>
+          {upholsteryPrices.map((p) => (
+            <tr><td>{p.item}</td><td>{p.price}</td></tr>
+          ))}
+        </tbody>
+      </table>
+      <p class="uh-small">{site.priceNote}</p>
+      <p class="uh-small">$25 shop minimum. Quotes are free — text a photo and rough dimensions.</p>
+    </div>
+  </section>
+
+  <!-- WHAT CHANGES THE PRICE -->
+  <section class="uh-section alt">
+    <div class="wrap">
+      <div class="uh-section-head">
+        <div class="section-num">§ 02 — Factors</div>
+        <h2>What changes the price</h2>
+      </div>
+      <ul class="uh-factors">
+        {factors.map((f) => (
+          <li><strong>{f.name}.</strong> {f.body}</li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- REPAIR VS RECOVER VS REPLACE -->
+  <section class="uh-section">
+    <div class="wrap">
+      <div class="uh-section-head">
+        <div class="section-num">§ 03 — Honest Advice</div>
+        <h2>Repair vs. recover vs. replace</h2>
+      </div>
+      <div class="uh-trio">
+        <div>
+          <h3>Repair</h3>
+          <p>If it's one split seam or a small tear and the rest of the vinyl is still soft, a seam repair or a single new panel is enough. It's the cheapest fix, and I'll tell you when that's all you need.</p>
+        </div>
+        <div>
+          <h3>Recover</h3>
+          <p>When the vinyl is cracking all over, sun-rotted, or the foam has gone flat, a full recover makes sense. New cover, new foam if it needs it, and the seat is good for years of daily use.</p>
+        </div>
+        <div>
+          <h3>Replace</h3>
+          <p>If the frame is cracked, the base is rotted or the stool wobbles no matter what, buying new is often cheaper than fixing it. I'll say so up front instead of selling you a cover for a seat that won't last.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="uh-section alt">
+    <div class="wrap">
+      <div class="uh-section-head">
+        <div class="section-num">§ 04 — Questions</div>
+        <h2>Pricing questions</h2>
+      </div>
+      <ul class="uh-faq">
+        {faqs.map((f) => (
+          <li>
+            <h3>{f.q}</h3>
+            <p>{f.a}</p>
+          </li>
+        ))}
+      </ul>
+      <p class="uh-small">
+        <a class="uh-more" href={BOOTH_PAGE}>Booth &amp; bar stool reupholstery &rarr;</a>
+      </p>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="uh-cta">
+    <div class="wrap">
+      <div class="section-num">§ Get an Exact Quote</div>
+      <h2>Get an exact quote: <em>text a photo</em> to {site.phoneDisplay}.</h2>
+      <p>Send a photo and rough dimensions of each piece. I'll come back within 24 hours with a real number and a turnaround date. No estimate fee, no obligation.</p>
+      <div class="uh-cta-row">
+        <a href={site.phoneHref} class="btn">Call or Text {site.phoneDisplay}</a>
+        <a href={UPHOLSTERY_HUB} class="btn btn-secondary">All upholstery services &rarr;</a>
+      </div>
+      <div class="uh-cta-small">{site.pickupTerms}</div>
+    </div>
+  </section>
+</Layout>

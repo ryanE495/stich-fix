@@ -23,6 +23,8 @@ export interface WhatFixedItem {
 export interface ServiceFaq {
   q: string;
   a: string;
+  /** Optional link shown after the answer (not part of the FAQ schema text). */
+  link?: { href: string; label: string };
 }
 
 export interface ServiceCrossLink {
@@ -59,6 +61,17 @@ export interface ServicePage {
    * link only — it must not change this page's local targeting.
    */
   mailInCallout?: boolean;
+  /** Seat, pad or booth page: links up to /upholstery/ and uses it as the breadcrumb parent. */
+  upholstery?: boolean;
+  /** Prices shown in the hero. When set, the hero shows them instead of a photo. */
+  heroPricing?: { items: { label: string; price: string }[]; note?: string };
+  /** A short local paragraph shown after "What Gets Fixed". */
+  localNote?: { heading: string; body: string };
+  /**
+   * No real photo yet: the hero photo slot is marked PHOTO NEEDED, and the
+   * workshop photo moves down the page until a job photo exists.
+   */
+  photoNeeded?: string;
 }
 
 export const servicePages: ServicePage[] = [
@@ -194,6 +207,7 @@ export const servicePages: ServicePage[] = [
   },
   {
     slug: 'utv-seat-upholstery',
+    upholstery: true,
     mailInCallout: true,
     priceItemName: 'UTV / side-by-side seat re-upholstery (higher if sewing is required)',
     eyebrow: '§ UTV & Side-by-Side Seat Upholstery',
@@ -221,6 +235,7 @@ export const servicePages: ServicePage[] = [
   },
   {
     slug: 'snowmobile-seat-recover',
+    upholstery: true,
     mailInCallout: true,
     priceItemName: 'Snowmobile seat re-cover (higher if sewing is required)',
     eyebrow: '§ Snowmobile Seat Re-Cover',
@@ -248,6 +263,7 @@ export const servicePages: ServicePage[] = [
   },
   {
     slug: 'boat-seat-cushion-bimini-repair',
+    upholstery: true,
     priceItemName: 'Boat seat, cushion & bimini repair',
     eyebrow: '§ Boat Seat, Cushion & Bimini Repair',
     h1: 'Boat Seat & Bimini Repair',
@@ -301,6 +317,7 @@ export const servicePages: ServicePage[] = [
   // ---------- Commercial & Upholstery ----------
   {
     slug: 'gym-pad-reupholstery',
+    upholstery: true,
     priceItemName: 'Gym equipment pad re-upholstery',
     eyebrow: '§ Gym Equipment Pad Re-Upholstery',
     h1: 'Gym Equipment Pad Re-Upholstery',
@@ -326,26 +343,42 @@ export const servicePages: ServicePage[] = [
   },
   {
     slug: 'restaurant-booth-barstool-recover',
-    priceItemName: 'Restaurant booth & bar stool re-cover',
-    eyebrow: '§ Restaurant Booth & Bar Stool Re-Cover',
-    h1: 'Restaurant Booth & Bar Stool Re-Cover',
-    tagline: 'Booth seats and bar stools take a beating every service — a re-cover keeps the dining room looking sharp without replacing the furniture.',
-    intro: 'Cracked vinyl, torn seams, a booth cushion that’s lost its shape — restaurant booth and bar stool re-covering is commercial work that runs on a schedule restaurants can actually plan around. Send a photo, real quote inside 24 hours.',
-    metaTitle: 'Restaurant Booth & Bar Stool Re-Cover | Western Slope Stitchworks',
-    metaDescription: 'Restaurant booth and bar stool re-covering — commercial vinyl, foam replacement, full dining room jobs. Send a photo, get a real quote in 24 hours. Delta, CO.',
+    upholstery: true,
+    priceItemName: 'Restaurant booth & bar stool reupholstery',
+    eyebrow: '§ Restaurant Booth & Bar Stool Reupholstery',
+    h1: 'Restaurant Booth & Bar Stool Reupholstery',
+    tagline: 'Torn booths make a dining room look tired, and you can’t lose tables on a Friday night. Reupholstery fixes the seating without replacing the furniture.',
+    intro: 'Cracked vinyl, split seams, a booth cushion that’s gone flat — restaurant booth and bar stool reupholstery for restaurants, bars and breweries in Montrose, Delta and Grand Junction. I work in batches, a few seats at a time, so your floor stays open. Text a photo and I’ll get a real quote back within 24 hours.',
+    metaTitle: 'Restaurant Booth & Bar Stool Reupholstery | Montrose, Delta & Grand Junction',
+    metaDescription: 'Booth and bar stool reupholstery for Western Slope restaurants, bars and breweries. Commercial vinyl, new foam, batch scheduling. Booth seats from $250.',
     heroCaption: 'Plate 01 / Workshop',
+    heroPricing: {
+      items: [
+        { label: 'Booth seats', price: '$250 – $400' },
+        { label: 'Booth backs', price: '$150 – $300' },
+        { label: 'Bar stools (seat only)', price: '$75 – $125' },
+        { label: 'New foam', price: 'About $40 – $100 per piece' },
+      ],
+      note: 'Batches of seats cost less per seat.',
+    },
+    photoNeeded: 'booth or stool, Ryan’s own work',
     whatGetsFixedHeading: 'Real Booth & Stool Damage, Fixed for Real.',
     whatGetsFixed: [
-      { name: 'Cracked & Torn Vinyl', body: 'Booth seats, backs, and bar stool tops re-covered in commercial vinyl built for daily wear.' },
+      { name: 'Cracked & Torn Vinyl', body: 'Booth seats, backs, and bar stool tops get a full re-cover in commercial vinyl built for daily wear.' },
       { name: 'Foam & Cushion Replacement', body: 'Flattened or torn cushion foam replaced so the seat feels right again, not just looks fixed.' },
       { name: 'Piping & Seam Rebuilds', body: 'Worn piping and blown seams restitched to hold the original clean line.' },
       { name: 'Multi-Unit & Full Dining Room Jobs', body: 'Whole booth rows and full sets of bar stools done together, priced and scheduled around your service hours.' },
     ],
+    localNote: {
+      heading: 'Serving Montrose, Delta & Grand Junction restaurants',
+      body: 'The shop is in Delta, so restaurants and bars in Delta, Montrose and Olathe get free pickup and drop-off. Grand Junction and the rest of the Western Slope are covered by pickup routes for a small route fee, and bigger dining room jobs are scheduled in batches so you’re never short on seats.',
+    },
     faqs: [
       { q: 'Can you match our restaurant’s existing booth color or pattern?', a: 'Within what’s available in commercial vinyl stock — bring a sample from an existing booth and I’ll match it as close as possible.' },
       { q: 'Do you take on full dining room jobs, not just single pieces?', a: 'Yes — that’s the more common version of this work. Bring in a whole set of booths or stools and it’s scheduled and priced as one job.' },
       { q: 'Can you work around our restaurant’s operating hours?', a: 'Yes — pickup and drop-off can be scheduled around slow periods so the dining room isn’t down during service.' },
       { q: 'How long does a full booth or bar stool job take?', a: 'Single pieces run the standard 3–7 days. Full dining room jobs take longer — I’ll give you a real timeline when I quote it.' },
+      { q: 'How much does it cost to reupholster a booth?', a: 'Booth seats run $250–$400 per seat section and booth backs $150–$300. New foam is quoted per piece, about $40–$100, and batches cost less per seat. Text a photo for a firm quote.', link: { href: '/upholstery/cost/', label: 'See full upholstery pricing →' } },
     ],
     galleryEmptyCopy: 'Photos from restaurant booth and bar stool jobs are getting added to the portfolio. Text a photo of your own project and it might be the next one up.',
   },

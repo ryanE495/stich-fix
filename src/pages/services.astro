@@ -154,7 +154,8 @@ const jsonLd = {
             <h2>{cat.title}</h2>
           </div>
           <div class:list={['cat-body', { 'has-photo': photo }]}>
-            <ul class="price-list" data-reveal style="--reveal-delay: 140ms">
+            <div class="price-wrap" data-reveal style="--reveal-delay: 140ms">
+            <ul class="price-list">
               {cat.items.map((item) => {
                 const href = priceItemHref(item.name, item.href);
                 return (
@@ -167,6 +168,8 @@ const jsonLd = {
                 );
               })}
             </ul>
+            <p class="price-note">{site.priceNote}</p>
+            </div>
             {photo && (
               <figure class="cat-photo" data-reveal style="--reveal-delay: 240ms">
                 <a class="cat-photo-frame" href={photo.href} aria-label={`See the job: ${photo.title}`}>
@@ -369,6 +372,7 @@ const jsonLd = {
     letter-spacing: -0.025em;
   }
 
+  .price-note { margin: 14px 0 0; font-size: 13px; line-height: 1.5; color: var(--muted); max-width: 70ch; }
   .price-list {
     list-style: none;
     padding: 0;

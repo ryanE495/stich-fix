@@ -7,10 +7,16 @@ export const site = {
   name: 'Western Slope Stitchworks',
   tagline: 'Delta, Colorado',
   description:
-    "Heavy-duty gear and canvas repair on Colorado's Western Slope. Wall tents, tipis, rafts, UTV seats, commercial canvas. Delta, CO — free photo estimates.",
+    "Upholstery and heavy-duty canvas repair on Colorado's Western Slope. Restaurant booths, bar stools, UTV and boat seats, wall tents, tipis. Delta, CO — free photo estimates.",
   url: 'https://westernslopestitchworks.com',
 
   phoneDisplay: '(970) 275-7962',
+
+  /** One wording for pickup terms, everywhere. Free only in these three towns. */
+  pickupTerms: 'Free pickup and drop-off in Montrose, Olathe and Delta. Small route fee elsewhere on the Western Slope.',
+
+  /** Shown under every price table and price card. Same wording everywhere. */
+  priceNote: 'Prices are starting ranges and may change. Your exact price depends on size, material, foam and condition. Text a photo for a firm quote.',
   phoneHref: 'tel:+19702757962',
 
   location: 'Delta, CO',
@@ -31,6 +37,7 @@ export const site = {
 export const nav = [
   { href: '/', label: 'Home', key: 'home' },
   { href: '/services/', label: 'Services & Pricing', key: 'services' },
+  { href: '/upholstery/', label: 'Upholstery', key: 'upholstery' },
   // Top-level on purpose: mail-in is its own business line, not a local service.
   { href: '/mail-in-repair/', label: 'Mail-In Repair', key: 'mail-in' },
   { href: '/custom-builds/', label: 'Custom Builds', key: 'custom-builds' },

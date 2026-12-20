@@ -269,12 +269,13 @@ picture.hero-picture { display: contents; }
 }
 
 /*
- * Nav breakpoint: the full desktop nav needs ~1195px of width (7 items +
- * phone). Below 1200px it collapses to the hamburger. Keep this value in sync
+ * Nav breakpoint: the full desktop nav needs ~1240px of width (8 items +
+ * phone, with Home hidden below 1440px since the logo links home). Below
+ * 1280px it collapses to the hamburger. Keep this value in sync
  * with the matchMedia query in components/Nav.astro. If you add a top-level
  * nav item, re-measure — the old 920px breakpoint let the nav run off-screen.
  */
-@media (max-width: 1199px) {
+@media (max-width: 1279px) {
   .nav-dropdown { display: none; }
 }
 
@@ -460,7 +461,7 @@ body.menu-open { overflow: hidden; }
   }
 }
 
-@media (max-width: 1199px) {
+@media (max-width: 1279px) {
   .nav-links { display: none; }
   .nav-toggle { display: inline-flex; }
 }
@@ -473,12 +474,14 @@ body.menu-open { overflow: hidden; }
 }
 
 /* Update the existing nav also needs a min-width: 0 to allow ellipsis on cramped widths */
-@media (min-width: 1200px) {
+@media (min-width: 1280px) {
   .nav-inner { gap: 24px; }
 }
-/* Just above the breakpoint, tighten link spacing so the nav keeps some slack. */
-@media (min-width: 1200px) and (max-width: 1320px) {
+/* Just above the breakpoint, tighten link spacing and drop the Home link
+   (the logo goes home) so the nav keeps some slack. */
+@media (min-width: 1280px) and (max-width: 1439px) {
   .nav-links { gap: 18px; }
+  .nav-links .nav-home { display: none; }
 }
 
 /* ---------------- Buttons ---------------- */
@@ -630,7 +633,7 @@ h1, h2, h3 {
 }
 .footer-grid {
   display: grid;
-  grid-template-columns: 1.4fr 1fr 1fr;
+  grid-template-columns: 1.4fr 1fr 1fr 1fr;
   gap: 48px;
   align-items: start;
 }
@@ -714,6 +717,9 @@ h1, h2, h3 {
   color: #8c857c;
 }
 
+@media (min-width: 721px) and (max-width: 960px) {
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+}
 @media (max-width: 720px) {
   .footer-grid { grid-template-columns: 1fr; gap: 32px; }
   .footer-base { flex-direction: column; gap: 8px; }

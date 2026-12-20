@@ -188,6 +188,28 @@ const jsonLd = {
     </div>
   </section>
 
+  {area.upholstery && (
+    <!-- UPHOLSTERY -->
+    <section class="city-uph">
+      <div class="wrap">
+        <div class="city-uph-grid">
+          <div>
+            <div class="section-num">§ Upholstery</div>
+            <h2>Upholstery for <em>{area.cityName}</em></h2>
+          </div>
+          <div>
+            <p class="city-uph-body">{area.upholstery}</p>
+            <ul class="city-uph-links">
+              <li><a href="/upholstery/">All upholstery services &rarr;</a></li>
+              <li><a href="/services/restaurant-booth-barstool-recover/">Booth &amp; bar stool reupholstery &rarr;</a></li>
+              <li><a href="/upholstery/cost/">Upholstery pricing &rarr;</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  )}
+
   {localWork.length > 0 && (
     <!-- LOCAL WORK -->
     <section class="local-work">
@@ -369,6 +391,28 @@ const jsonLd = {
 </Layout>
 
 <style>
+  /* ---------- UPHOLSTERY ---------- */
+  .city-uph { padding: 80px 0; background: var(--canvas-light); border-top: 2px solid var(--charcoal); }
+  .city-uph-grid { display: grid; grid-template-columns: 1fr; gap: 28px; }
+  .city-uph h2 { font-size: clamp(30px, 4vw, 52px); letter-spacing: -0.03em; margin-top: 14px; max-width: 14ch; text-wrap: balance; }
+  .city-uph h2 em { font-style: italic; color: var(--river); font-weight: 400; }
+  .city-uph-body { margin: 0; font-size: 17px; line-height: 1.65; max-width: 62ch; color: var(--ink); }
+  .city-uph-links { list-style: none; padding: 0; margin: 26px 0 0; display: flex; flex-wrap: wrap; gap: 14px 28px; }
+  .city-uph-links a {
+    font-family: var(--f-mono);
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--charcoal);
+    text-decoration: none;
+    border-bottom: 1px solid var(--charcoal);
+    padding-bottom: 2px;
+  }
+  .city-uph-links a:hover { color: var(--rust); border-bottom-color: var(--rust); }
+  @media (min-width: 960px) {
+    .city-uph-grid { grid-template-columns: 1fr 1.6fr; gap: 64px; }
+  }
+
   /* ---------- PAGE HEAD ---------- */
   .page-head {
     padding: 72px 0 56px;

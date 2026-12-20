@@ -2,6 +2,15 @@
 import { site } from '../config/site';
 import { serviceAreas } from '../data/service-areas';
 import { servicePages } from '../data/service-pages';
+import { UPHOLSTERY_HUB, UPHOLSTERY_COST, BOOTH_PAGE } from '../config/upholstery';
+
+const upholsteryLinks = [
+  { href: UPHOLSTERY_HUB, label: 'Upholstery' },
+  { href: BOOTH_PAGE, label: 'Booths & bar stools' },
+  { href: '/services/utv-seat-upholstery/', label: 'UTV & snowmobile seats' },
+  { href: '/services/boat-seat-cushion-bimini-repair/', label: 'Boat & RV cushions' },
+  { href: UPHOLSTERY_COST, label: 'Upholstery pricing' },
+];
 
 const serviceAreaLine = site.serviceArea.join(' · ');
 
@@ -20,7 +29,7 @@ const footerServices = [
       <div>
         <div class="footer-brand-name">{site.name}</div>
         <p class="footer-brand-line">
-          A one-person repair shop in Delta, Colorado. Heavy-duty gear, canvas, and upholstery — stitched to last.
+          A one-person repair shop in Delta, Colorado. Upholstery, heavy-duty gear and canvas — stitched to last.
         </p>
       </div>
       <div>
@@ -31,6 +40,10 @@ const footerServices = [
         <a href="/custom-builds/">Custom Builds</a>
         <a href="/portfolio/">Portfolio</a>
         <a href="/contact/">Contact</a>
+      </div>
+      <div>
+        <h4>Upholstery</h4>
+        {upholsteryLinks.map((l) => <a href={l.href}>{l.label}</a>)}
       </div>
       <div>
         <h4>Reach Me</h4>

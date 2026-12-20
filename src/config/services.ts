@@ -49,7 +49,7 @@ export const categories: ServiceCategory[] = [
     title: 'Commercial & Upholstery',
     items: [
       { name: 'Gym equipment pad re-upholstery', price: '$75 – $180' },
-      { name: 'Restaurant booth & bar stool re-cover', price: 'Quote by item' },
+      { name: 'Restaurant booth & bar stool reupholstery', price: 'Booth seats from $250' },
       { name: 'Awnings, patio covers, commercial canvas', price: 'Quote by job' },
       { name: 'Firehouse gear & turnout bag repair', price: 'Quote by job' },
       { name: 'Church kneelers, banners, fabric repair', price: 'Quote by job' },

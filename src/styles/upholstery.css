@@ -1,0 +1,196 @@
+/* Shared by /upholstery/ and /upholstery/cost/. Same tokens and section
+   rhythm as the service pages (services/[slug].astro). Everything is
+   prefixed .uh- so it can't leak into the rest of the site. */
+
+.uh-head {
+  padding: 72px 0 56px;
+  background: var(--canvas-light);
+  border-bottom: 2px solid var(--charcoal);
+}
+.uh-head h1 {
+  font-size: clamp(44px, 7.4vw, 108px);
+  line-height: 0.96;
+  letter-spacing: -0.04em;
+  font-weight: 600;
+  margin-top: 18px;
+  max-width: 16ch;
+  text-wrap: balance;
+}
+.uh-head h1 em { font-style: italic; font-weight: 400; color: var(--river); }
+.uh-head-grid {
+  margin-top: 56px;
+  padding-top: 40px;
+  border-top: 1px solid var(--rule-strong);
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 36px;
+  align-items: start;
+}
+.uh-lead { margin: 0 0 18px; font-size: 19px; line-height: 1.55; max-width: 56ch; color: var(--ink); }
+.uh-ctas { margin-top: 28px; display: flex; gap: 14px; flex-wrap: wrap; }
+.uh-pickup { margin: 18px 0 0; font-size: 15px; color: var(--muted); max-width: 56ch; }
+.uh-frame {
+  width: 100%;
+  aspect-ratio: 5 / 4;
+  overflow: hidden;
+  background: var(--canvas-dark);
+  border-radius: 2px;
+}
+.uh-frame img { width: 100%; height: 100%; display: block; object-fit: cover; }
+.uh-caption {
+  margin-top: 14px;
+  font-family: var(--f-mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+.uh-caption a { color: inherit; }
+@media (min-width: 960px) {
+  .uh-head-grid { grid-template-columns: 1.1fr 1fr; gap: 64px; }
+}
+
+.uh-section { padding: 88px 0; border-top: 2px solid var(--charcoal); background: var(--canvas); }
+.uh-section.alt { background: var(--canvas-light); }
+.uh-section h2 {
+  font-size: clamp(30px, 4vw, 52px);
+  letter-spacing: -0.03em;
+  margin-top: 14px;
+  max-width: 22ch;
+  text-wrap: balance;
+}
+.uh-section h2 em { font-style: italic; color: var(--river); font-weight: 400; }
+.uh-section-head { margin-bottom: 40px; max-width: 64ch; }
+.uh-prose p { font-size: 18px; line-height: 1.6; max-width: 62ch; color: var(--ink); margin: 18px 0 0; }
+
+/* Card grid */
+.uh-cards {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  border-top: 1px solid var(--rule-strong);
+}
+.uh-cards li { border-bottom: 1px solid var(--rule-strong); }
+.uh-cards a {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  height: 100%;
+  padding: 28px 0;
+  text-decoration: none;
+  color: var(--ink);
+  transition: background 0.18s;
+}
+.uh-cards a:hover { background: var(--canvas-dark); }
+.uh-card-num { font-family: var(--f-mono); font-size: 12px; letter-spacing: 0.18em; color: var(--rust); }
+.uh-cards h3 { font-family: var(--f-serif); font-weight: 600; font-size: clamp(21px, 2.4vw, 26px); letter-spacing: -0.02em; margin: 0; color: var(--charcoal); }
+.uh-cards p { margin: 0; font-size: 15px; line-height: 1.55; max-width: 44ch; flex-grow: 1; }
+.uh-card-link {
+  align-self: flex-start;
+  font-family: var(--f-mono);
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--charcoal);
+  border-bottom: 1px solid var(--charcoal);
+  padding-bottom: 2px;
+}
+.uh-cards a:hover .uh-card-link { color: var(--rust); border-bottom-color: var(--rust); }
+@media (min-width: 720px) {
+  .uh-cards { grid-template-columns: repeat(2, 1fr); column-gap: 0; }
+  .uh-cards a { padding: 32px 28px; }
+  .uh-cards li:nth-child(odd) { border-right: 1px solid var(--rule-strong); }
+}
+@media (min-width: 1100px) {
+  .uh-cards { grid-template-columns: repeat(3, 1fr); }
+  .uh-cards li:nth-child(odd) { border-right: none; }
+  .uh-cards li:not(:nth-child(3n)) { border-right: 1px solid var(--rule-strong); }
+}
+
+/* Price table */
+.uh-table { width: 100%; max-width: 760px; border-collapse: collapse; font-size: 17px; }
+.uh-table th,
+.uh-table td { text-align: left; padding: 16px 0; border-bottom: 1px solid var(--rule-strong); vertical-align: top; }
+.uh-table thead th {
+  font-family: var(--f-mono);
+  font-weight: 500;
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted);
+  border-bottom: 2px solid var(--charcoal);
+}
+.uh-table td:last-child,
+.uh-table th:last-child { text-align: right; padding-left: 16px; }
+.uh-table td:last-child { font-family: var(--f-serif); font-weight: 600; color: var(--charcoal); white-space: nowrap; }
+@media (max-width: 520px) {
+  .uh-table td:last-child { white-space: normal; }
+}
+.uh-more {
+  display: inline-block;
+  margin-top: 28px;
+  font-family: var(--f-mono);
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--charcoal);
+  text-decoration: none;
+  border-bottom: 1px solid var(--charcoal);
+  padding-bottom: 2px;
+}
+.uh-more:hover { color: var(--rust); border-bottom-color: var(--rust); }
+.uh-small { margin: 18px 0 0; font-size: 15px; color: var(--muted); max-width: 62ch; }
+
+/* Steps */
+.uh-steps {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  border-top: 1px solid var(--rule-strong);
+}
+.uh-steps li { padding: 26px 0; border-bottom: 1px solid var(--rule-strong); display: grid; grid-template-columns: 48px 1fr; gap: 16px; align-items: baseline; }
+.uh-steps .n { font-family: var(--f-mono); font-size: 13px; color: var(--rust); }
+.uh-steps p { margin: 0; font-size: 17px; line-height: 1.55; max-width: 56ch; }
+@media (min-width: 960px) {
+  .uh-steps { grid-template-columns: repeat(4, 1fr); }
+  .uh-steps li { grid-template-columns: 1fr; padding: 28px 24px 28px 0; border-bottom: none; }
+  .uh-steps li:not(:first-child) { padding-left: 24px; border-left: 1px solid var(--rule-strong); }
+}
+
+/* Three short paragraphs side by side (repair / recover / replace) */
+.uh-trio { display: grid; grid-template-columns: 1fr; gap: 32px; border-top: 1px solid var(--rule-strong); padding-top: 28px; }
+.uh-trio h3 { font-family: var(--f-serif); font-weight: 600; font-size: 24px; letter-spacing: -0.02em; margin: 0 0 10px; color: var(--charcoal); }
+.uh-trio p { margin: 0; font-size: 16px; line-height: 1.6; }
+@media (min-width: 900px) { .uh-trio { grid-template-columns: repeat(3, 1fr); gap: 48px; } }
+
+.uh-factors { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--rule-strong); max-width: 760px; }
+.uh-factors li { padding: 18px 0; border-bottom: 1px solid var(--rule-strong); font-size: 17px; line-height: 1.55; }
+.uh-factors strong { font-family: var(--f-serif); font-weight: 600; color: var(--charcoal); }
+
+/* FAQ */
+.uh-faq { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--rule-strong); max-width: 72ch; }
+.uh-faq li { padding: 26px 0; border-bottom: 1px solid var(--rule-strong); }
+.uh-faq h3 { font-family: var(--f-serif); font-weight: 600; font-size: clamp(19px, 2.2vw, 23px); letter-spacing: -0.015em; margin: 0 0 10px; color: var(--charcoal); }
+.uh-faq p { margin: 0; font-size: 16px; line-height: 1.6; }
+
+/* Closing CTA (same look as the service pages' city-cta) */
+.uh-cta { padding: 110px 0; background: var(--charcoal); color: var(--canvas); }
+.uh-cta .section-num { color: #b0a99f; }
+.uh-cta h2 { color: var(--canvas); font-size: clamp(36px, 5.4vw, 72px); letter-spacing: -0.035em; line-height: 1.02; margin: 18px 0 24px; max-width: 24ch; text-wrap: balance; }
+.uh-cta h2 em { font-style: italic; color: var(--rust); font-weight: 400; }
+.uh-cta p { font-size: 18px; line-height: 1.55; max-width: 56ch; margin: 0 0 32px; color: #d9c9a8; }
+.uh-cta .btn { background: var(--canvas); color: var(--charcoal); border-color: var(--canvas); }
+.uh-cta .btn:hover { background: #fff; color: var(--charcoal); }
+.uh-cta .btn-secondary { background: transparent; color: var(--canvas); border-color: var(--canvas); }
+.uh-cta .btn-secondary:hover { background: var(--canvas); color: var(--charcoal); }
+.uh-cta-row { display: flex; gap: 14px; flex-wrap: wrap; }
+.uh-cta-small { margin-top: 28px; font-family: var(--f-mono); font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: #b0a99f; }
+.uh-cta + footer.footer,
+.uh-page-end + footer.footer { margin-top: 0; }

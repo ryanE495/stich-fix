@@ -32,8 +32,9 @@ const { active } = Astro.props;
     </a>
 
     <div class="nav-links">
-      <a href="/" class={active === 'home' ? 'active' : ''}>Home</a>
+      <a href="/" class={`nav-home ${active === 'home' ? 'active' : ''}`}>Home</a>
       <a href="/services/" class={active === 'services' ? 'active' : ''}>Services &amp; Pricing</a>
+      <a href="/upholstery/" class={active === 'upholstery' ? 'active' : ''}>Upholstery</a>
       <a href="/mail-in-repair/" class={active === 'mail-in' ? 'active' : ''}>Mail-In Repair</a>
       <div class={`nav-dropdown ${active === 'custom-builds' ? 'active' : ''}`}>
         <button
@@ -197,7 +198,7 @@ const { active } = Astro.props;
     });
 
     // Must match the nav breakpoint in styles/global.css.
-    const mq = window.matchMedia('(min-width: 1200px)');
+    const mq = window.matchMedia('(min-width: 1280px)');
     mq.addEventListener('change', (e) => {
       if (e.matches && body.classList.contains('menu-open')) close();
     });

@@ -62,6 +62,11 @@ export interface ServiceArea {
   servedTowns?: string[];
   /** Page-specific questions, rendered with FAQPage schema. */
   faqs?: { q: string; a: string }[];
+  /**
+   * "Upholstery for <City>" section, written for that town. Only Montrose,
+   * Delta and Grand Junction have one for now.
+   */
+  upholstery?: string;
 }
 
 export const universalServices = [
@@ -90,9 +95,12 @@ export const serviceAreas: ServiceArea[] = [
     pickupNote: 'Free pickup — text to schedule',
     heroImage: HERO.sewing,
     heroImageAlt: 'Industrial sewing machine stitching heavy canvas in the Western Slope Stitchworks workshop',
-    metaTitle: 'Gear Repair Montrose CO | Tipi, Tent & UTV Seat Repair Shop',
+    metaTitle: 'Upholstery & Canvas Repair in Montrose, CO | Stitchworks',
     metaDescription:
-      'Industrial gear, canvas, and upholstery repair for Montrose, CO. Tipis, wall tents, UTV seats, raft frame bags. 25 min from our Delta shop. Free pickup.',
+      'Upholstery and canvas repair for Montrose, CO: restaurant booths, bar stools, UTV and snowmobile seats, wall tents and tipis. 25 min from our Delta shop. Free pickup.',
+    h1: { lead: 'Upholstery & Canvas Repair in', em: 'Montrose, Colorado' },
+    upholstery:
+      'Montrose has a lot of seats that get used hard. Restaurants and bars along Main Street and Townsend Avenue run their booths and bar stools through lunch and dinner every day, and the vinyl shows it. I reupholster them in batches, a few seats at a time, so the dining room never comes up short. Gyms around town send in bench and machine pads that have split at the edges. And plenty of Montrose side-by-sides and snowmobiles head up onto the Uncompahgre Plateau or over toward Silverton, which is rough on seats: sun-cracked vinyl in summer, split seams in the cold. Those get re-covered, with new foam where the old stuff has packed flat. Pickup and drop-off in Montrose are free, 25 minutes from the shop in Delta. Text a photo and you’ll have a quote within 24 hours.',
   },
   {
     slug: 'delta-co',
@@ -107,10 +115,12 @@ export const serviceAreas: ServiceArea[] = [
     pickupNote: 'Free local pickup any day of the week',
     heroImage: HERO.shop,
     heroImageAlt: 'Canvas and gear repair workbench serving Delta, CO and Delta County',
-    metaTitle: 'Canvas & Gear Repair in Delta, CO | Western Slope Stitchworks',
+    metaTitle: 'Upholstery & Canvas Repair in Delta, CO | Stitchworks',
     metaDescription:
       'Tent, tarp, and seat repair for Delta County. Minutes from the shop — text a photo for a quote in 24 hrs, free local pickup.',
-    h1: { lead: 'Canvas & Gear Repair in', em: 'Delta, Colorado' },
+    h1: { lead: 'Upholstery & Canvas Repair in', em: 'Delta, Colorado' },
+    upholstery:
+      'The shop is here in Delta, so upholstery from town turns around fast. Local restaurants and cafés can drop off a stack of booth cushions or bar stools on the way in, or I’ll pick them up and bring them back around your hours, free. Ranch UTVs and side-by-sides come in with seats split by sun and daily work, and they go back out with fresh vinyl and new foam where the old foam is flat. Boat cushions from Gunnison Gorge float trips and camper cushions get the same treatment. Being local means one torn booth seat doesn’t have to wait for a route day. Most Delta jobs are back in 3–7 days, and small ones are often quicker. Pickup and drop-off in Delta are free. Text a photo and you’ll have a quote within 24 hours.',
     tagline:
       'Tents, tarps, and seats for Delta, Cedaredge, Orchard City, Hotchkiss, Paonia, and Crawford — from a shop right here in Delta.',
     serviceGroups: [
@@ -241,12 +251,12 @@ export const serviceAreas: ServiceArea[] = [
     localServiceFocus:
       'In a two-season town, timing is half the job. Ski and board bags and boot bags are easiest to get done in the spring off-season once the lifts stop turning, so they’re back long before the next winter. Wall tents and river gear fit best into the fall shoulder season. If something fails the week of a trip, text a photo anyway. Rush work is available, and I’ll tell you honestly whether it can turn around in time.',
     driveTime: 'About 1 hour 45 minutes south, through Montrose and over Dallas Divide',
-    pickupNote: 'Free pickup from Telluride — text to schedule',
+    pickupNote: 'Pickup from Telluride for a small route fee — text to schedule',
     heroImage: HERO.shop,
     heroImageAlt: 'Inside the Western Slope Stitchworks repair shop, which serves Telluride, CO',
     metaTitle: 'Ski Bag, Winter Gear & Canvas Repair – Telluride, CO | Stitchworks',
     metaDescription:
-      'Ski and board bag repair, duffels, zippers, and canvas tents for Telluride. Text a photo for a quote in 24 hrs. Free pickup from Telluride.',
+      'Ski and board bag repair, duffels, zippers, and canvas tents for Telluride. Text a photo for a quote in 24 hrs. Pickup from Telluride.',
     h1: { lead: 'Winter Gear & Canvas Repair', em: 'for Telluride' },
     tagline: 'Ski bags, duffels, and canvas — sewn repair for Telluride, from a shop in Delta.',
     serviceGroups: [
@@ -298,7 +308,7 @@ export const serviceAreas: ServiceArea[] = [
     howItWorks: [
       { title: 'Text a Photo', body: 'Send a photo of the damage. One picture usually tells me what’s involved.' },
       { title: 'Quote in 24 Hours', body: 'An honest number and a turnaround date, with no fee to ask.' },
-      { title: 'Free Pickup from Telluride', body: 'Text to schedule a pickup. The shop is about an hour and forty-five minutes away, over Dallas Divide.' },
+      { title: 'Pickup from Telluride', body: 'Text to schedule a pickup for a small route fee. The shop is about an hour and forty-five minutes away, over Dallas Divide.' },
       { title: 'Back in 3–7 Days', body: 'Most jobs are done in 3–7 days, and rush work is available. Your gear comes back the same way it left.' },
     ],
     ctaBody:
@@ -310,16 +320,19 @@ export const serviceAreas: ServiceArea[] = [
     state: 'CO',
     region: 'Grand Valley',
     localContext:
-      "Grand Junction is the largest city in the region and the practical hub of the Western Slope's outdoor economy. It's the staging point for Ruby/Horsethief and Westwater raft launches, the home of the Lunch Loops mountain bike system, and the closest urban support for the wine country and orchards stretched along the Colorado River. That means a wide mix of gear running through the shop — rafts, frame bags, dry bags, river guides' commercial canvas, and the awnings, restaurant canvas, and commercial vehicle upholstery that come with a city this size. Working with a local industrial sewer cuts shipping out of the equation — most repairs go from drop-off to done inside a week.",
+      "Grand Junction is the largest city in the region and the practical hub of the Western Slope's outdoor economy. It's the staging point for Ruby/Horsethief and Westwater raft launches, the home of the Lunch Loops mountain bike system, and the closest urban support for the wine country and orchards stretched along the Colorado River. That means a wide mix of gear running through the shop — rafts, frame bags, dry bags, river guides' commercial canvas, and the awnings, restaurant booths, and gym pads that come with a city this size. Working with a local industrial sewer cuts shipping out of the equation — most repairs go from drop-off to done inside a week.",
     localServiceFocus:
       "Grand Junction's gear runs across the full spectrum. Raft frame bags, drybag patches, and PFD repair from the river outfitters; commercial awnings, restaurant booths, and gym pad re-upholstery from the city's larger commercial scene. The shop runs heavy canvas, ballistic nylon, and vinyl on the same setup, so commercial-account work and personal gear repair share the same bench, the same machine, and the same turnaround.",
     driveTime: 'About 45 minutes northwest on US-50',
     pickupNote: 'Pickup runs weekly for a small route fee',
     heroImage: HERO.sewing,
     heroImageAlt: 'Industrial sewing machine repairing raft frame bag for Grand Junction, CO river outfitters',
-    metaTitle: 'Gear Repair Grand Junction CO | Raft, Frame Bag & Canvas Repair',
+    metaTitle: 'Upholstery & Canvas Repair in Grand Junction, CO | Stitchworks',
     metaDescription:
-      'Industrial gear, raft, and canvas repair for Grand Junction, CO. Frame bags, dry bags, awnings, commercial canvas. 45 min from Delta. Weekly pickup runs.',
+      'Upholstery and canvas repair for Grand Junction, CO: restaurant booths, bar stools, gym pads, raft frame bags and awnings. 45 min from Delta. Weekly pickup runs.',
+    h1: { lead: 'Upholstery & Canvas Repair in', em: 'Grand Junction, Colorado' },
+    upholstery:
+      'Grand Junction has the biggest dining and fitness scene on the Western Slope. Restaurants and breweries along downtown Main Street, bars that run late, and gyms with a floor full of benches all wear through vinyl faster than anywhere else I work. I take Grand Junction upholstery jobs in batches: booth seats, bar stools and gym pads picked up a few at a time and returned on the next run, so you’re never short on seats. Pickup in Grand Junction runs on a weekly route for a small route fee, or we can meet up when I’m in town. Bigger commercial jobs get scheduled ahead, so pickup lands on your slow days. UTV and boat seats from around the Grand Valley ride along on the same runs. Text a photo and you’ll have a quote within 24 hours.',
   },
   {
     slug: 'fruita-co',

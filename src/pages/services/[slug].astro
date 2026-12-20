@@ -70,16 +70,19 @@ const faqJsonLd = {
 ---
 
 <Layout
-  active="services"
+  active={page.upholstery ? 'upholstery' : 'services'}
   title={page.metaTitle}
   description={page.metaDescription}
   canonicalPath={canonicalPath}
   jsonLd={[serviceJsonLd, faqJsonLd]}
-  breadcrumbs={[{ name: 'Services & Pricing', path: '/services/' }]}
+  breadcrumbs={[page.upholstery ? { name: 'Upholstery', path: '/upholstery/' } : { name: 'Services & Pricing', path: '/services/' }]}
 >
   <!-- HERO -->
   <section class="page-head">
     <div class="wrap">
+      {page.upholstery && (
+        <a class="part-of" href="/upholstery/">Part of our upholstery services &rarr;</a>
+      )}
       <div class="section-num">{page.eyebrow}</div>
       <h1>{page.h1}</h1>
       <div class="page-head-grid">
@@ -91,6 +94,22 @@ const faqJsonLd = {
             <a href="/contact/" class="btn btn-secondary">Use the contact form &rarr;</a>
           </div>
         </div>
+        {page.heroPricing ? (
+          <div class="page-head-media">
+            <Fragment set:html={`<!-- PHOTO NEEDED: ${page.photoNeeded ?? 'job photo'} -->`} />
+            <div class="hero-pricing">
+              <div class="hero-pricing-kicker">Pricing</div>
+              <ul class="hero-pricing-list">
+                {page.heroPricing.items.map((p) => (
+                  <li><span>{p.label}</span><strong>{p.price}</strong></li>
+                ))}
+              </ul>
+              {page.heroPricing.note && <p class="hero-pricing-note">{page.heroPricing.note}</p>}
+              <p class="price-note">{site.priceNote}</p>
+              <a class="hero-pricing-link" href="/upholstery/cost/">See full upholstery pricing &rarr;</a>
+            </div>
+          </div>
+        ) : (
         <div class="page-head-media">
           <div class="page-head-image-frame">
             <HeroPicture
@@ -109,6 +128,7 @@ const faqJsonLd = {
             <span>{site.location}</span>
           </div>
         </div>
+        )}
       </div>
     </div>
   </section>
@@ -136,6 +156,42 @@ const faqJsonLd = {
       )}
     </div>
   </section>
+
+  {page.localNote && (
+    <section class="local-note">
+      <div class="wrap">
+        <div class={`local-note-grid ${page.photoNeeded ? 'has-photo' : ''}`}>
+          <div>
+            <div class="section-num">§ Local</div>
+            <h2>{page.localNote.heading}</h2>
+            <p>{page.localNote.body}</p>
+            {page.upholstery && (
+              <p class="local-note-links">
+                <a href="/upholstery/">All upholstery services &rarr;</a>
+                <a href="/upholstery/cost/">Upholstery pricing &rarr;</a>
+              </p>
+            )}
+          </div>
+          {page.photoNeeded && (
+            <div class="local-note-media">
+              <div class="page-head-image-frame">
+                <HeroPicture
+                  class="page-head-image"
+                  src={heroImage}
+                  width={1280}
+                  height={960}
+                  widths={[480, 768, 1280]}
+                  sizes="(max-width: 960px) 100vw, 480px"
+                  alt={heroImageAlt}
+                  loading="lazy"
+                />
+              </div>
+            </div>
+          )}
+        </div>
+      </div>
+    </section>
+  )}
 
   <!-- HOW IT WORKS -->
   <section class="how">
@@ -237,6 +293,7 @@ const faqJsonLd = {
           <li class="faq-item">
             <h3 class="faq-q">{item.q}</h3>
             <p class="faq-a">{item.a}</p>
+            {item.link && <a class="faq-link" href={item.link.href}>{item.link.label}</a>}
           </li>
         ))}
       </ul>
@@ -335,6 +392,91 @@ const faqJsonLd = {
   }
   @media (min-width: 960px) {
     .page-head-grid { grid-template-columns: 1.1fr 1fr; gap: 64px; }
+  }
+
+  .part-of {
+    display: inline-block;
+    margin-bottom: 18px;
+    font-family: var(--f-mono);
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--charcoal);
+    text-decoration: none;
+    border-bottom: 1px solid var(--charcoal);
+    padding-bottom: 2px;
+  }
+  .part-of:hover { color: var(--rust); border-bottom-color: var(--rust); }
+
+  /* Hero price card, used where there's no job photo yet. */
+  .hero-pricing {
+    border: 1px solid var(--rule-strong);
+    border-top: 3px solid var(--rust);
+    background: var(--canvas);
+    padding: 28px 28px 30px;
+    border-radius: 2px;
+  }
+  .hero-pricing-kicker {
+    font-family: var(--f-mono);
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--rust);
+    margin-bottom: 14px;
+  }
+  .hero-pricing-list { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--rule-strong); }
+  .hero-pricing-list li {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--rule-strong);
+    font-size: 16px;
+  }
+  .hero-pricing-list strong {
+    font-family: var(--f-serif);
+    font-weight: 600;
+    font-size: 20px;
+    color: var(--charcoal);
+    text-align: right;
+  }
+  .hero-pricing-note { margin: 14px 0 0; font-size: 15px; color: var(--muted); }
+  .price-note { margin: 10px 0 0; font-size: 13px; line-height: 1.5; color: var(--muted); }
+  .hero-pricing-link {
+    display: inline-block;
+    margin-top: 18px;
+    font-family: var(--f-mono);
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--charcoal);
+    text-decoration: none;
+    border-bottom: 1px solid var(--charcoal);
+  }
+  .hero-pricing-link:hover { color: var(--rust); border-bottom-color: var(--rust); }
+
+  /* ---------- LOCAL NOTE ---------- */
+  .local-note { padding: 72px 0; background: var(--canvas-light); border-top: 2px solid var(--charcoal); }
+  .local-note-grid { display: grid; grid-template-columns: 1fr; gap: 36px; align-items: center; }
+  .local-note h2 { font-size: clamp(28px, 3.6vw, 44px); letter-spacing: -0.03em; margin-top: 14px; max-width: 22ch; text-wrap: balance; }
+  .local-note p { margin: 18px 0 0; font-size: 17px; line-height: 1.6; max-width: 58ch; color: var(--ink); }
+  .local-note-links { display: flex; gap: 24px; flex-wrap: wrap; }
+  .local-note-links a,
+  .faq-link {
+    font-family: var(--f-mono);
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--charcoal);
+    text-decoration: none;
+    border-bottom: 1px solid var(--charcoal);
+    padding-bottom: 2px;
+  }
+  .local-note-links a:hover,
+  .faq-link:hover { color: var(--rust); border-bottom-color: var(--rust); }
+  .faq-link { display: inline-block; margin-top: 12px; }
+  @media (min-width: 960px) {
+    .local-note-grid.has-photo { grid-template-columns: 1.2fr 1fr; gap: 64px; }
   }
 
   /* ---------- WHAT GETS FIXED (exact reuse of the canvas-tent-repair.astro odd/even grid pattern) ---------- */

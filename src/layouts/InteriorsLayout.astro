@@ -179,6 +179,8 @@ const links = [
   }
   .si *, .si *::before, .si *::after { box-sizing: border-box; }
   .si img { display: block; max-width: 100%; }
+  /* Same rule as global.css, for the before/after's picture wrapper to fill its frame. */
+  .si picture.hero-picture { display: contents; }
   .si h1, .si h2, .si h3 { font-family: var(--si-display); font-weight: 500; line-height: 1; margin: 0; }
   .si h1 { font-size: clamp(46px, 6vw, 76px); letter-spacing: -0.015em; text-wrap: balance; }
   .si h2 { font-size: clamp(38px, 4.6vw, 58px); letter-spacing: -0.01em; text-wrap: balance; }
@@ -191,7 +193,7 @@ const links = [
   .si-wrap { max-width: 1200px; margin: 0 auto; padding: 0 28px; }
   @media (max-width: 480px) { .si-wrap { padding: 0 20px; } }
 
-  .si-section { padding: clamp(64px, 9vw, 108px) 0; }
+  .si-section { padding: clamp(64px, 9vw, 88px) 0; }
   .si-dark { background: var(--si-ink); color: var(--si-on-dark); }
   .si-light { background: var(--si-light); color: var(--si-ink); }
   .si-alt { background: var(--si-light-alt); color: var(--si-ink); }

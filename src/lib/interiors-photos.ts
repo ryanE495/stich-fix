@@ -5,12 +5,15 @@
  * A job that's missing or unpublished comes back null and the page shows a
  * labeled placeholder instead.
  */
-import { fetchPublishedPortfolio, withSlugs } from './portfolio';
+import { fetchPublishedPortfolio, portfolioTown, withSlugs } from './portfolio';
 
 export interface InteriorsJob {
   before: string | null;
   after: string | null;
   href: string;
+  title: string;
+  description: string | null;
+  town: string | null;
 }
 
 export async function fetchInteriorsJobs(): Promise<{
@@ -29,6 +32,9 @@ export async function fetchInteriorsJobs(): Promise<{
       before: item.before_image_url,
       after: item.after_image_url,
       href: `/portfolio/${item.slug}/`,
+      title: item.title,
+      description: item.description,
+      town: portfolioTown(item),
     };
   };
   return { leatherArm: find('leather-rolled-arm'), chair: find('antique-chair'), stools: find('stool-covers') };

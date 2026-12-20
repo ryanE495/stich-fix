@@ -6,7 +6,7 @@ const { stools } = await fetchInteriorsJobs();
 ---
 
 <InteriorsSubPage
-  metaTitle="Commercial Upholstery for Restaurants, Hotels & Lodges | Western Slope | Stitchworks Interiors"
+  metaTitle="Restaurant & Hotel Upholstery | Stitchworks Interiors"
   metaDescription="Restaurant booths, bar stools, hotel and lodge seating, and gym pads reupholstered on Colorado's Western Slope. Commercial-grade materials, scheduled around your hours."
   canonicalPath="/upholstery/commercial/"
   current="commercial"
@@ -19,6 +19,8 @@ const { stools } = await fetchInteriorsJobs();
   defaultProjectType="Restaurant or bar"
   list={{
     heading: 'What we work on',
+    photo: stools?.before,
+    photoAlt: INTERIORS_ALT.stoolsBefore,
     items: [
       'Restaurant booths and banquettes',
       'Bar and counter stools',

@@ -1,12 +1,16 @@
 ---
 import InteriorsLayout, { BRAND } from '../../layouts/InteriorsLayout.astro';
 import InteriorsPhoto from '../../components/interiors/InteriorsPhoto.astro';
+import InteriorsText from '../../components/interiors/InteriorsText.astro';
+import PlateSwap from '../../components/PlateSwap.astro';
 import QuoteForm from '../../components/interiors/QuoteForm.astro';
 import { site, seo } from '../../config/site';
 import { fetchInteriorsJobs, INTERIORS_ALT } from '../../lib/interiors-photos';
 
 const { leatherArm, chair, stools } = await fetchInteriorsJobs();
 
+// Door photos are stand-ins until the leather arm detail crops land in
+// /public/images/interiors/. No image should appear twice on this page.
 const doors = [
   {
     title: 'Residential',
@@ -41,16 +45,11 @@ const steps = [
   { title: 'Consultation', copy: 'We look at the piece, in person or from photos, and talk through how it gets used.' },
   { title: 'Samples', copy: 'Fabric, leather and stitch options in your hands, not on a screen.' },
   { title: 'Firm quote', copy: 'Materials, labor and timeline in writing before any work starts.' },
-  // TODO(Ryan): add delivery terms to this step.
-  { title: 'Build & delivery', copy: 'Built in our Delta shop.' },
+  { title: 'Build & delivery', copy: 'Built in our Delta shop. [YOUR DELIVERY TERMS]' },
 ];
 
-const work = [
-  { src: chair?.after, alt: INTERIORS_ALT.chair, caption: 'Antique chair · After', href: chair?.href },
-  { src: stools?.after, alt: INTERIORS_ALT.stools, caption: 'Stool covers · After', href: stools?.href },
-  { src: chair?.before, alt: INTERIORS_ALT.chairBefore, caption: 'Antique chair · Before', href: chair?.href },
-  { src: stools?.before, alt: INTERIORS_ALT.stoolsBefore, caption: 'Stool covers · In the shop', href: stools?.href },
-];
+// Set this to the swatch photo's path, e.g. /images/interiors/swatches.jpg.
+const materialsPhoto: string | null = null;
 
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -123,32 +122,62 @@ const jsonLd = {
           <li>
             <span class="step-num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
             <h3>{step.title}</h3>
-            <p>{step.copy}</p>
+            <p><InteriorsText text={step.copy} /></p>
           </li>
         ))}
       </ol>
     </div>
   </section>
 
-  <!-- PORTFOLIO -->
-  <section class="si-section si-alt" id="portfolio">
+  <!-- MATERIALS -->
+  <section class="si-section si-alt">
     <div class="si-wrap">
-      <div class="work-head">
-        <h2>Recent work</h2>
-        <a class="si-link" href="/portfolio/#furniture">Full portfolio →</a>
+      <div class="materials-head">
+        <h2>Materials</h2>
+        <p class="si-lead">
+          Fabric and leather you can touch before you commit. We source to your taste or your designer's spec, and you see stitch samples before anything is cut.
+        </p>
       </div>
-      <ul class="work">
-        {work.map((item) => (
-          <li>
-            <a href={item.href ?? '/portfolio/'}>
-              <span class="si-frame work-photo">
-                <InteriorsPhoto src={item.src} alt={item.alt} label={item.caption} sizes="(max-width: 480px) 100vw, (max-width: 860px) 50vw, 276px" />
-              </span>
-              <span class="work-cap">{item.caption}</span>
-            </a>
-          </li>
-        ))}
-      </ul>
+      <figure class="si-frame materials-photo">
+        <InteriorsPhoto src={materialsPhoto} alt="Fabric and leather swatches" label="fabric and leather swatches" sizes="(max-width: 1200px) 100vw, 1144px" />
+      </figure>
+    </div>
+  </section>
+
+  <!--
+    RECENT WORK: one job, before and after. Bring back a 4-up grid of tall photos
+    with mono captions once there are 6+ furniture jobs (see isFurniture in
+    src/lib/portfolio.ts). The earlier grid is in commit c75fa7d.
+  -->
+  <section class="si-section si-light" id="portfolio">
+    <div class="si-wrap job">
+      <div>
+        <p class="si-eyebrow">Before &amp; after</p>
+        <h2>Recent work</h2>
+        {leatherArm?.description && <p class="si-lead job-body">{leatherArm.description}</p>}
+        <div class="job-links">
+          {leatherArm && <a class="si-link" href={leatherArm.href}>See the job →</a>}
+          <a class="si-link" href="/portfolio/#furniture">Full portfolio →</a>
+        </div>
+      </div>
+      <div class="job-plate">
+        {leatherArm?.before && leatherArm.after ? (
+          <PlateSwap
+            before={leatherArm.before}
+            after={leatherArm.after}
+            alt="leather couch arm with brass nailhead trim"
+            caption={leatherArm.title}
+            captionHref={leatherArm.href}
+            location={leatherArm.town ?? 'Western Slope'}
+            sizes="(max-width: 600px) 100vw, (max-width: 900px) 560px, 540px"
+            priority={false}
+          />
+        ) : (
+          <div class="si-frame job-fallback">
+            <InteriorsPhoto alt="" label="leather rolled arm before and after" sizes="540px" />
+          </div>
+        )}
+      </div>
     </div>
   </section>
 
@@ -174,20 +203,29 @@ const jsonLd = {
   .steps h3 { margin-bottom: 10px; }
   .steps p { color: var(--si-on-light-muted); }
 
-  .work-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 12px 24px; }
-  .work { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin: 44px 0 0; padding: 0; list-style: none; }
-  .work a { display: block; text-decoration: none; }
-  .work-photo { display: block; aspect-ratio: 3 / 4; }
-  .work-cap {
-    display: block;
-    margin-top: 12px;
-    font-family: var(--si-mono);
-    font-size: 12px;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--si-on-light-muted);
+  .steps :global(.si-fill) { display: inline-block; margin-top: 6px; }
+
+  .materials-head { display: grid; grid-template-columns: 1fr 1.4fr; gap: 16px 56px; align-items: end; }
+  .materials-photo { aspect-ratio: 21 / 9; margin-top: 40px; }
+
+  .job { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
+  .job-body { margin-top: 22px; }
+  .job-links { display: flex; flex-wrap: wrap; gap: 12px 28px; margin-top: 26px; }
+  /* The canvas before/after in Interiors tokens. The photos are portrait. */
+  .job-plate {
+    --ps-ratio: 4 / 5;
+    --ps-ratio-small: 4 / 5;
+    --ps-ground: var(--si-placeholder);
+    --ps-accent: var(--si-brass);
+    --ps-accent-text: var(--si-brass-text);
+    --ps-dark: var(--si-ink);
+    --ps-pale: var(--si-on-dark);
+    --ps-caption: var(--si-on-light-muted);
+    --ps-rule: var(--si-on-light-muted);
+    --ps-mono: var(--si-mono);
+    --ps-sans: var(--si-sans);
   }
-  .work a:hover .work-cap { text-decoration: underline; }
+  .job-fallback { aspect-ratio: 4 / 5; }
 
   @media (max-width: 900px) {
     .hub-hero-grid { grid-template-columns: 1fr; gap: 40px; }
@@ -196,7 +234,9 @@ const jsonLd = {
   @media (max-width: 860px) {
     .doors { grid-template-columns: 1fr; gap: 44px; }
     .steps { grid-template-columns: repeat(2, 1fr); }
-    .work { grid-template-columns: repeat(2, 1fr); }
+    .materials-head { grid-template-columns: 1fr; }
+    .materials-photo { aspect-ratio: 4 / 3; }
+    .job { grid-template-columns: 1fr; gap: 36px; }
   }
   @media (max-width: 480px) {
     .hub-hero-ctas .si-btn { width: 100%; }

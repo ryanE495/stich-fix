@@ -20,7 +20,7 @@ interface Props {
   photo?: string | null;
   photoAlt: string;
   /** The first "what we do" block, shown large. */
-  list: { heading: string; items: string[]; note?: string };
+  list: { heading: string; items: string[]; note?: string; photo?: string | null; photoAlt?: string };
   sections: { heading: string; body: string }[];
   faqs: { question: string; answer: string }[];
   defaultProjectType?: 'Restaurant or bar' | 'Designer or trade';
@@ -80,7 +80,14 @@ const jsonLd = answered.length
     <div class="si-wrap">
       <p class="si-eyebrow">What we do</p>
       <div class="list-block">
-        <h2>{list.heading}</h2>
+        <div>
+          <h2>{list.heading}</h2>
+          {list.photo !== undefined && (
+            <figure class="si-frame list-photo">
+              <InteriorsPhoto src={list.photo} alt={list.photoAlt ?? ''} label={list.heading} sizes="(max-width: 900px) 100vw, 530px" />
+            </figure>
+          )}
+        </div>
         <div>
           <ul class="sub-list">
             {list.items.map((item) => <li>{item}</li>)}
@@ -127,6 +134,7 @@ const jsonLd = answered.length
   .sub-list { margin: 0; padding: 0; list-style: none; }
   .sub-list li { padding: 14px 0; border-top: 1px solid var(--si-placeholder); font-size: 18px; }
   .sub-list li:last-child { border-bottom: 1px solid var(--si-placeholder); }
+  .list-photo { aspect-ratio: 4 / 3; margin-top: 28px; }
   .list-note { margin-top: 20px; color: var(--si-on-light-muted); }
 
   .sub-sections {

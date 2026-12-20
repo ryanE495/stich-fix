@@ -28,9 +28,11 @@ interface Props {
   captionHref?: string;
   location: string;
   sizes: string;
+  /** False when this isn't the page's first paint: the before photo then loads lazily. */
+  priority?: boolean;
 }
 
-const { before, after, alt, caption, captionHref, location, sizes } = Astro.props;
+const { before, after, alt, caption, captionHref, location, sizes, priority = true } = Astro.props;
 const widths = [480, 768, 1280];
 ---
 
@@ -44,7 +46,8 @@ const widths = [480, 768, 1280];
       height={960}
       widths={widths}
       sizes={sizes}
-      fetchpriority="high"
+      fetchpriority={priority ? 'high' : undefined}
+      loading={priority ? 'eager' : 'lazy'}
     />
     <HeroPicture
       class="ps-img ps-after"
@@ -80,9 +83,9 @@ const widths = [480, 768, 1280];
     --p: 0%;
     position: relative;
     width: 100%;
-    aspect-ratio: 5 / 4;
+    aspect-ratio: var(--ps-ratio, 5 / 4);
     overflow: hidden;
-    background: var(--canvas-dark);
+    background: var(--ps-ground, var(--canvas-dark));
     border-radius: 2px;
     transition: --p 1.5s cubic-bezier(0.65, 0, 0.35, 1);
   }
@@ -120,7 +123,7 @@ const widths = [480, 768, 1280];
   .ps-seam::after {
     left: 1px;
     width: 3px;
-    background: repeating-linear-gradient(180deg, var(--rust) 0 11px, transparent 11px 18px);
+    background: repeating-linear-gradient(180deg, var(--ps-accent, var(--rust)) 0 11px, transparent 11px 18px);
   }
   .ps-knot {
     position: absolute;
@@ -132,9 +135,9 @@ const widths = [480, 768, 1280];
     display: grid;
     place-items: center;
     border-radius: 50%;
-    background: var(--charcoal);
-    color: var(--rust);
-    font-family: var(--f-sans);
+    background: var(--ps-dark, var(--charcoal));
+    color: var(--ps-accent, var(--rust));
+    font-family: var(--ps-sans, var(--f-sans));
     font-size: 12px;
     line-height: 1;
   }
@@ -155,24 +158,24 @@ const widths = [480, 768, 1280];
     margin: 0;
     padding: 7px 12px;
     background: transparent;
-    color: var(--canvas);
-    font-family: var(--f-mono);
+    color: var(--ps-pale, var(--canvas));
+    font-family: var(--ps-mono, var(--f-mono));
     font-size: 10px;
     letter-spacing: 0.16em;
     text-transform: uppercase;
     cursor: pointer;
     transition: background 0.2s ease, color 0.2s ease;
   }
-  .ps-controls button[aria-pressed='true'] { background: var(--canvas); color: var(--charcoal); }
-  .ps-controls button:focus-visible { outline: 2px solid var(--rust); outline-offset: -2px; }
+  .ps-controls button[aria-pressed='true'] { background: var(--ps-pale, var(--canvas)); color: var(--ps-dark, var(--charcoal)); }
+  .ps-controls button:focus-visible { outline: 2px solid var(--ps-accent, var(--rust)); outline-offset: -2px; }
 
   .ps-caption {
     margin-top: 14px;
-    font-family: var(--f-mono);
+    font-family: var(--ps-mono, var(--f-mono));
     font-size: 11px;
     letter-spacing: 0.14em;
     text-transform: uppercase;
-    color: var(--muted);
+    color: var(--ps-caption, var(--muted));
     display: flex;
     justify-content: space-between;
     align-items: baseline;
@@ -182,12 +185,12 @@ const widths = [480, 768, 1280];
   .ps-caption a {
     color: inherit;
     text-decoration: none;
-    border-bottom: 1px solid var(--rule-strong);
+    border-bottom: 1px solid var(--ps-rule, var(--rule-strong));
   }
-  .ps-caption a:hover { color: var(--rust); border-bottom-color: var(--rust); }
+  .ps-caption a:hover { color: var(--ps-accent-text, var(--rust)); border-bottom-color: var(--ps-accent-text, var(--rust)); }
 
   @media (max-width: 900px) {
-    .ps-frame { aspect-ratio: 4 / 3; }
+    .ps-frame { aspect-ratio: var(--ps-ratio-small, 4 / 3); }
     .plate-swap { max-width: 560px; }
   }
   @media (prefers-reduced-motion: reduce) {

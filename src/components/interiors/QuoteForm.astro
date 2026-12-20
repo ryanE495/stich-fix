@@ -166,10 +166,7 @@ const photoNumbers = [1, 2, 3];
 </style>
 
 <script>
-  import { compressPhoto } from '../../lib/mail-in/compress-photo';
-
-  // Netlify's limit is 8 MB for the whole request. This leaves room for the rest of it.
-  const MAX_PHOTO_BYTES = 7.5 * 1024 * 1024;
+  import { MAX_PHOTO_BYTES, formPhotoBytes, shrinkFormPhotos } from '../../lib/shrink-form-photos';
 
   const form = document.querySelector<HTMLFormElement>('[data-quote-form]');
   if (form) {
@@ -209,22 +206,6 @@ const photoNumbers = [1, 2, 3];
       return true;
     };
 
-    /** Swaps each chosen photo for a smaller copy. Keeps the original if that isn't possible. */
-    const shrinkPhotos = async () => {
-      await Promise.all(
-        fileInputs.map(async (input) => {
-          const file = input.files?.[0];
-          if (!file) return;
-          const smaller = await compressPhoto(file);
-          if (smaller === file) return;
-          const transfer = new DataTransfer();
-          transfer.items.add(smaller);
-          input.files = transfer.files;
-        }),
-      );
-    };
-    const photoBytes = () => fileInputs.reduce((total, input) => total + (input.files?.[0]?.size ?? 0), 0);
-
     const resetButton = () => {
       button.disabled = false;
       button.textContent = buttonLabel;
@@ -240,11 +221,11 @@ const photoNumbers = [1, 2, 3];
       button.disabled = true;
       button.textContent = 'Sending…';
       try {
-        await shrinkPhotos();
+        await shrinkFormPhotos(fileInputs);
       } catch (err) {
         console.warn('[upholstery] could not shrink photos:', err instanceof Error ? err.message : err);
       }
-      if (photoBytes() > MAX_PHOTO_BYTES) {
+      if (formPhotoBytes(fileInputs) > MAX_PHOTO_BYTES) {
         resetButton();
         const firstPhoto = fileInputs.find((input) => input.files?.length) ?? fileInputs[0];
         showError(`Those photos are too large to send together. Try fewer, or text them to ${phone}.`, firstPhoto);

@@ -110,8 +110,9 @@ const jsonLd = {
               </div>
             </div>
 
+            <p class="form-error" role="alert" data-contact-error data-phone={site.phoneDisplay} hidden></p>
             <div class="submit-row">
-              <button type="submit" class="btn">Send it over &nbsp;→</button>
+              <button type="submit" class="btn" data-contact-submit>Send it over &nbsp;→</button>
               <span class="submit-note">Free estimate · No obligation</span>
             </div>
           </form>
@@ -185,6 +186,45 @@ const jsonLd = {
 </Layout>
 
 <script>
+  import { MAX_PHOTO_BYTES, formPhotoBytes, shrinkFormPhotos } from '../lib/shrink-form-photos';
+
+  // Shrink photos before posting: Netlify rejects a whole submission over 8 MB.
+  // The browser has already checked required fields when this runs, and without
+  // scripts the form still posts as it is.
+  const contactForm = document.querySelector<HTMLFormElement>('#contact-form');
+  if (contactForm) {
+    const fileInputs = Array.from(contactForm.querySelectorAll<HTMLInputElement>('input[type="file"]'));
+    const errorBox = contactForm.querySelector<HTMLElement>('[data-contact-error]')!;
+    const button = contactForm.querySelector<HTMLButtonElement>('[data-contact-submit]')!;
+    const buttonLabel = button.textContent;
+    const resetButton = () => {
+      button.disabled = false;
+      button.textContent = buttonLabel;
+    };
+    // Coming back with the browser's Back button can restore the "Sending…" state.
+    window.addEventListener('pageshow', resetButton);
+
+    contactForm.addEventListener('submit', async (event) => {
+      if (!fileInputs.some((input) => input.files?.length)) return;
+      event.preventDefault();
+      errorBox.hidden = true;
+      button.disabled = true;
+      button.textContent = 'Sending…';
+      try {
+        await shrinkFormPhotos(fileInputs);
+      } catch (err) {
+        console.warn('[contact] could not shrink photos:', err instanceof Error ? err.message : err);
+      }
+      if (formPhotoBytes(fileInputs) > MAX_PHOTO_BYTES) {
+        resetButton();
+        errorBox.textContent = `Those photos are too large to send together. Try fewer, or text them to ${errorBox.dataset.phone}.`;
+        errorBox.hidden = false;
+        return;
+      }
+      contactForm.submit();
+    });
+  }
+
   // Urgency radio visual toggle
   document.querySelectorAll<HTMLLabelElement>('.urgency label').forEach((l) => {
     l.addEventListener('click', () => {
@@ -337,6 +377,8 @@ const jsonLd = {
     line-height: 1.5; font-family: var(--f-sans); padding-top: 10px;
   }
 
+  .form-error { margin: 0 0 16px; padding: 10px 12px; border: 1px solid var(--rust-dark); color: var(--rust-dark); font-size: 15px; }
+  .form-error[hidden] { display: none; }
   .hp-field {
     position: absolute !important;
     left: -10000px;

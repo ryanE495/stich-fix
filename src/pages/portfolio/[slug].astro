@@ -9,6 +9,7 @@ import {
   pickThumbnail,
   categoryLabel,
   buildMetaTitle,
+  buildMetaDescription,
   type PortfolioItemWithSlug,
 } from '../../lib/portfolio';
 
@@ -55,10 +56,12 @@ const tentRepairAnchor =
         : 'canvas tent repair';
 
 const catLabel = categoryLabel(item.category);
-const metaTitle = buildMetaTitle(item.title, site.name);
-const metaDescription = (item.description?.trim() ||
-  `${catLabel} work by ${site.name} on Colorado's Western Slope.`)
-  .slice(0, 158);
+const metaTitle = buildMetaTitle(item.title, 'Stitchworks');
+// Whole sentences from the job description; if that's too short (or its first
+// sentence is too long to use), a plain sentence about the photos fills in.
+const photosLine = `Before-and-after photos from ${site.name} in Delta, CO.`;
+const metaDescription = buildMetaDescription(item.description, [photosLine, 'Text a photo for a quote in 24 hours.'])
+  || buildMetaDescription(`${item.title.replace(/[.:]$/, '')}.`, [photosLine]);
 
 const jsonLd = {
   '@context': 'https://schema.org',

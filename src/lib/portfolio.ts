@@ -80,19 +80,48 @@ export function categoryLabel(category: string | null | undefined): string {
 }
 
 /**
- * Build a <title> that fits Google's ~60-character display budget. The brand
- * suffix is appended only when it actually fits — otherwise it would be
- * truncated away in the SERP anyway, and the descriptive part of the title is
- * worth more than a half-rendered shop name.
+ * Build a <title> of at most `max` characters that always ends in the brand,
+ * so it never duplicates the page's H1. A title that doesn't fit falls back
+ * to its lead clause (before a dash, colon or parenthesis), then to whole
+ * words from the front. Words are never cut in half.
  */
-export function buildMetaTitle(title: string, brand: string, max = 60): string {
-  const withBrand = `${title} | ${brand}`;
-  if (withBrand.length <= max) return withBrand;
-  if (title.length <= max) return title;
-  // Trim to the last word boundary that fits, then add an ellipsis.
-  const cut = title.slice(0, max - 1);
-  const lastSpace = cut.lastIndexOf(' ');
-  return `${(lastSpace > 30 ? cut.slice(0, lastSpace) : cut).replace(/[\s—–-]+$/, '')}…`;
+export function buildMetaTitle(title: string, brand: string, max = 65): string {
+  const suffix = ` | ${brand}`;
+  const budget = max - suffix.length;
+  const clean = title.replace(/\s+/g, ' ').trim();
+  if (clean.length <= budget) return clean + suffix;
+  const lead = clean.split(/\s+[—–-]\s+|:\s+|\s+\(/)[0].trim();
+  if (lead.length >= 15 && lead.length <= budget) return lead + suffix;
+  let out = '';
+  for (const word of clean.split(' ')) {
+    const next = out ? `${out} ${word}` : word;
+    if (next.length > budget) break;
+    out = next;
+  }
+  return out.replace(/[\s—–\-,:&(]+$/, '') + suffix;
+}
+
+/**
+ * Build a meta description of `min`–`max` characters from whole sentences of
+ * `text`. If the text can't supply that (a single very long sentence, or too
+ * little copy), whole sentences from `fallback` fill in. Never ends mid-sentence.
+ */
+export function buildMetaDescription(text: string | null | undefined, fallback: string[], min = 70, max = 155): string {
+  const sentences = (s: string) => s.replace(/\s+/g, ' ').trim().match(/[^.!?]+[.!?]+(?=\s|$)|[^.!?]+$/g)?.map((x) => x.trim()) ?? [];
+  let out = '';
+  for (const s of sentences(text ?? '')) {
+    const next = out ? `${out} ${s}` : s;
+    if (next.length > max) break;
+    out = next;
+  }
+  // A long first sentence leaves nothing usable; let the caller try something else.
+  if (!out) return '';
+  for (const s of fallback) {
+    if (out.length >= min) break;
+    const next = out ? `${out} ${s}` : s;
+    if (next.length <= max) out = next;
+  }
+  return out;
 }
 
 /** Slugify a title to a URL fragment. */

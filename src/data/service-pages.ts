@@ -188,7 +188,7 @@ export const servicePages: ServicePage[] = [
     tagline: 'A snapped strap or a cam buckle that won’t bite anymore is one of the fastest, cheapest fixes in the shop.',
     intro: 'Torn webbing, ripped-out stitching, a cam strap that’s lost its grip — strap and webbing repair is quick work, and it’s usually cheaper than replacing the whole system. Send a photo, real quote inside 24 hours.',
     metaTitle: 'Strap, Webbing & Cam Strap Repair | Western Slope Stitchworks',
-    metaDescription: 'Strap, webbing, and cam-strap repair — torn webbing, buckle replacement, re-bar-tacking. Priced per strap for 3+. Send a photo, get a real quote in 24 hours.',
+    metaDescription: 'Strap, webbing, and cam-strap repair: torn webbing, buckle replacement, re-bar-tacking. Priced per strap for 3+. Send a photo for a real quote in 24 hours.',
     heroCaption: 'Plate 01 / Workshop',
     whatGetsFixedHeading: 'Real Strap Damage, Fixed for Real.',
     whatGetsFixed: [
@@ -324,7 +324,7 @@ export const servicePages: ServicePage[] = [
     tagline: 'Cracked vinyl on a bench or a leg-press pad is a re-cover job, not a reason to replace the whole machine.',
     intro: 'Split seams, cracked commercial vinyl, foam that’s packed flat from years of use — gym equipment pad re-upholstery keeps machines in service without the cost of new equipment. Send a photo, real quote inside 24 hours.',
     metaTitle: 'Gym Equipment Pad Re-Upholstery | Western Slope Stitchworks',
-    metaDescription: 'Gym equipment pad re-upholstery — benches, machine pads, foam replacement, facility jobs. Commercial-grade vinyl. Send a photo, get a real quote in 24 hours.',
+    metaDescription: 'Gym equipment pad reupholstery: benches, machine pads, foam replacement, facility jobs. Commercial-grade vinyl. Send a photo for a real quote in 24 hours.',
     heroCaption: 'Plate 01 / Workshop',
     whatGetsFixedHeading: 'Real Gym Equipment Damage, Fixed for Real.',
     whatGetsFixed: [
@@ -349,7 +349,7 @@ export const servicePages: ServicePage[] = [
     h1: 'Restaurant Booth & Bar Stool Reupholstery',
     tagline: 'Torn booths make a dining room look tired, and you can’t lose tables on a Friday night. Reupholstery fixes the seating without replacing the furniture.',
     intro: 'Cracked vinyl, split seams, a booth cushion that’s gone flat — restaurant booth and bar stool reupholstery for restaurants, bars and breweries in Montrose, Delta and Grand Junction. I work in batches, a few seats at a time, so your floor stays open. Text a photo and I’ll get a real quote back within 24 hours.',
-    metaTitle: 'Restaurant Booth & Bar Stool Reupholstery | Montrose, Delta & Grand Junction',
+    metaTitle: 'Restaurant Booth & Bar Stool Reupholstery, Montrose | Stitchworks',
     metaDescription: 'Booth and bar stool reupholstery for Western Slope restaurants, bars and breweries. Commercial vinyl, new foam, batch scheduling. Booth seats from $250.',
     heroCaption: 'Plate 01 / Workshop',
     heroPricing: {
@@ -390,8 +390,8 @@ export const servicePages: ServicePage[] = [
     h1: 'Commercial Awning Repair',
     tagline: 'A torn storefront awning or a faded patio cover is a repair, not a reason to call a full replacement crew.',
     intro: 'Torn panels, faded and sun-rotted canvas, a patio cover that’s pulled loose from its frame — commercial awning repair and patio cover work keeps storefronts and outdoor dining spaces looking sharp without a full teardown. Send a photo, real quote inside 24 hours.',
-    metaTitle: 'Commercial Awning & Patio Cover Repair | Western Slope Stitchworks',
-    metaDescription: 'Commercial awning and patio cover repair — torn panels, sun-rotted canvas, frame and hardware repair. Send a photo, get a real quote in 24 hours. Delta, CO.',
+    metaTitle: 'Commercial Awning & Patio Cover Repair | Stitchworks',
+    metaDescription: 'Commercial awning and patio cover repair: torn panels, sun-rotted canvas, frame and hardware repair. Send a photo for a real quote in 24 hours. Delta, CO.',
     heroCaption: 'Plate 01 / Awning',
     whatGetsFixedHeading: 'Real Awning Damage, Fixed for Real.',
     whatGetsFixed: [
@@ -423,7 +423,7 @@ export const servicePages: ServicePage[] = [
     tagline: 'Turnout bags and firehouse gear take serious abuse — most of what fails is a repair, not a replacement-budget problem.',
     intro: 'Torn turnout gear bags, blown seams, worn straps and buckles — firehouse gear repair is commercial account work, built around department schedules rather than one-off drop-ins. Send a photo, real quote inside 24 hours.',
     metaTitle: 'Firehouse Gear & Turnout Bag Repair | Western Slope Stitchworks',
-    metaDescription: 'Firehouse gear and turnout bag repair for fire departments — bag blowouts, strap and buckle rebuilds, fleet orders. Send a photo, get a real quote in 24 hours.',
+    metaDescription: 'Firehouse gear and turnout bag repair for fire departments: bag blowouts, strap and buckle rebuilds, fleet orders. Send a photo for a quote in 24 hours.',
     heroCaption: 'Plate 01 / Workshop',
     whatGetsFixedHeading: 'Real Firehouse Gear Damage, Fixed for Real.',
     whatGetsFixed: [
@@ -448,7 +448,7 @@ export const servicePages: ServicePage[] = [
     tagline: 'Kneeler pads, processional banners, altar and pew fabric — the kind of quiet, careful stitching work that keeps a sanctuary looking cared for.',
     intro: 'Worn kneeler cushions, torn banner fabric, faded pew upholstery — church kneeler and banner repair is careful commercial work, usually scheduled around service times so nothing’s out of place on a Sunday. Send a photo, real quote inside 24 hours.',
     metaTitle: 'Church Kneeler & Banner Repair | Western Slope Stitchworks',
-    metaDescription: 'Church kneeler, banner, and pew fabric repair — cushion re-upholstery, banner and cable pocket fixes. Send a photo, get a real quote in 24 hours. Delta, CO.',
+    metaDescription: 'Church kneeler, banner, and pew fabric repair: cushion re-upholstery, banner and cable pocket fixes. Send a photo, get a real quote in 24 hours. Delta, CO.',
     heroCaption: 'Plate 01 / Banner Repair',
     whatGetsFixedHeading: 'Real Sanctuary Fabric Damage, Fixed for Real.',
     whatGetsFixed: [

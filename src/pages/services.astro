@@ -23,7 +23,7 @@ const heroJob = job('snowmobile-2-seater-seat-full-rebuild-with-multi-panel-patt
 // page's service cards, so the two pages agree.
 const CATEGORY_JOBS: Record<string, { slug: string; label: string }> = {
   outdoor: { slug: 'canvas-tipi-repair-multi-tear-restoration', label: 'Canvas tipi' },
-  raft: { slug: 'nrs-raft-bag-zipper-replacement', label: 'NRS raft bag' },
+  raft: { slug: 'atv-seat-re-upholstery-full-restoration-from-bare-foam', label: 'ATV seat' },
   commercial: { slug: 'antique-chair-seat-rebuild-with-new-foam-welt-cord', label: 'Antique chair' },
 };
 const categoryPhoto = Object.fromEntries(
@@ -36,7 +36,7 @@ const categoryPhoto = Object.fromEntries(
 // Before prints by the closing call to action: the same three jobs as the
 // category photos, so each print's "after" is up the page.
 const sendInPrints = [
-  { slug: 'nrs-raft-bag-zipper-replacement', label: 'Raft bag' },
+  { slug: 'atv-seat-re-upholstery-full-restoration-from-bare-foam', label: 'ATV seat' },
   { slug: 'antique-chair-seat-rebuild-with-new-foam-welt-cord', label: 'Antique chair' },
   { slug: 'stool-covers-full-rebuild-with-boxing-top-stitching-new-foam', label: 'Shop stools' },
 ];
@@ -111,7 +111,7 @@ const jsonLd = {
 <Layout
   active="services"
   title="Gear & Canvas Repair Services + Pricing | Stitchworks"
-  description="Real pricing for gear, canvas, raft, UTV, and commercial upholstery repair. Tipi patches from $60, UTV seats from $120. Free photo quotes — Delta, CO."
+  description="Real pricing for gear, canvas, boat, UTV, and commercial upholstery repair. Tipi patches from $60, UTV seats from $120. Free photo quotes — Delta, CO."
   canonicalPath="/services/"
   jsonLd={jsonLd}
 >
@@ -236,7 +236,7 @@ const jsonLd = {
             <StitchIcon id="building" delay={0.60} paths={["M6 27V8l10-3 10 3v19","M6 27h20","M12 13h2M12 17h2M12 21h2M18 13h2M18 17h2M18 21h2"]} />
           </div>
           <h4>Commercial Accounts</h4>
-          <p>Weekly or biweekly pickup. Monthly repair blocks available — ask for pricing.</p>
+          <p>Scheduled pickup: free in Montrose, Olathe &amp; Delta, and for a route fee elsewhere. Monthly repair blocks available — ask for pricing.</p>
         </div>
         <div class="how-card">
           <div class="how-icon" aria-hidden="true">

@@ -77,32 +77,6 @@ export interface ServicePage {
 export const servicePages: ServicePage[] = [
   // ---------- Outdoor & Expedition Gear ----------
   {
-    slug: 'drybag-repair',
-    priceItemName: 'Drybag patches & roll-top repair',
-    eyebrow: '§ Drybag & Dry Sack Repair',
-    h1: 'Drybag Repair',
-    tagline: 'A blown roll-top or a pinhole leak doesn’t mean the bag’s dead — most drybags patch clean and go right back on the river.',
-    intro: 'Torn seams, punctured fabric, a roll-top that won’t seal anymore — if you searched drybag repair or dry sack repair near me, this is the shop. Raft guides and packrafters on the Gunnison and the Dolores send these through regularly. Send a photo, I’ll give you a real quote inside 24 hours.',
-    metaTitle: 'Drybag & Dry Sack Repair | Western Slope Stitchworks',
-    metaDescription: 'Drybag repair for torn seams, punctures, and blown roll-tops. Any brand, sewn or welded fabric. Send a photo, get a real quote in 24 hours. Delta, CO.',
-    heroCaption: 'Plate 01 / Drybag',
-    whatGetsFixedHeading: 'Real Drybag Damage, Fixed for Real.',
-    whatGetsFixed: [
-      { name: 'Seam & Weld Failure', body: 'Blown seams get restitched and sealed so the bag actually holds air and water again, not just patched over.' },
-      { name: 'Roll-Top Closure Repair', body: 'Worn or torn roll-top edges get rebuilt so the seal actually seals.' },
-      { name: 'Puncture & Abrasion Patches', body: 'Small tears and puncture holes patched clean — doesn’t need to be a whole-bag replacement.' },
-      { name: 'Buckle & Strap Reattachment', body: 'Torn-off buckles and straps get re-anchored to fabric that can actually hold them.' },
-    ],
-    faqs: [
-      { q: 'Can a drybag actually be repaired, or does it need to be replaced?', a: 'Most tears and blown seams patch clean. If the fabric itself is degraded — sun-rotted, brittle, falling apart at the touch — I’ll tell you it’s not worth fixing rather than take your money on something that won’t hold.' },
-      { q: 'Will a patched drybag still be waterproof?', a: 'That’s the whole point of doing it right — sealed seams and patches that actually hold water out, not just fabric glued over a hole.' },
-      { q: 'How long does drybag repair take?', a: 'Most drybag jobs are quick — inside the standard 3–7 day turnaround, often faster if it’s a single patch.' },
-      { q: 'Do you work on dry sacks from any brand, or just specific ones?', a: 'Any brand — NRS, SealLine, whatever you’re running. If it’s welded or sewn fabric, I can usually work on it.' },
-    ],
-    portfolioFilter: (item) => item.category === 'pack_bag_repair' && item.title.toLowerCase().includes('patch bag'),
-    galleryEmptyCopy: 'Photos from drybag repair jobs are getting added to the portfolio. Text a photo of your own project and it might be the next one up.',
-  },
-  {
     slug: 'sleeping-bag-zipper-repair',
     priceItemName: 'Sleeping bag zipper replacement',
     eyebrow: '§ Sleeping Bag Zipper Repair',
@@ -154,32 +128,6 @@ export const servicePages: ServicePage[] = [
   },
 
   // ---------- Raft, Boat & Powersports ----------
-  {
-    slug: 'raft-frame-bag-repair',
-    priceItemName: 'Raft frame bag repair & rebuilds',
-    eyebrow: '§ Raft Frame Bag Repair',
-    h1: 'Raft Frame Bag Repair',
-    tagline: 'Frame bags take the brunt of every rock strike and gear-loading season — most rebuilds beat buying new.',
-    intro: 'Blown seams, torn straps, a frame bag that doesn’t fit the rig anymore — raft frame bag repair and rebuilds are steady work here, especially heading into Gunnison and Dolores season. Send a photo, real quote inside 24 hours.',
-    metaTitle: 'Raft Frame Bag Repair & Rebuilds | Western Slope Stitchworks',
-    metaDescription: 'Raft frame bag repair and rebuilds — blown seams, strap and buckle rebuilds, fit adjustments. Any brand. Send a photo, get a real quote in 24 hours.',
-    heroCaption: 'Plate 01 / Frame Bag',
-    whatGetsFixedHeading: 'Real Frame Bag Damage, Fixed for Real.',
-    whatGetsFixed: [
-      { name: 'Seam & Panel Blowouts', body: 'Restitched or rebuilt panel-by-panel on the same heavy-duty machine used for every canvas job in the shop.' },
-      { name: 'Strap & Buckle Rebuilds', body: 'Worn straps and torn-off buckle points rebuilt to actually hold load, not just patched over.' },
-      { name: 'Frame Fit Adjustments', body: 'Bags resized or reshaped to fit a different frame when the rig’s changed.' },
-      { name: 'Zipper & Closure Repair', body: 'Zippers replaced, roll-tops rebuilt, buckle closures repaired.' },
-    ],
-    faqs: [
-      { q: 'Can a torn frame bag be rebuilt, or do I need a new one?', a: 'Most tears and blown seams rebuild clean. If the base fabric’s shot from years of rock strikes, I’ll tell you it’s not worth saving.' },
-      { q: 'Do you work on frame bags for any raft brand?', a: 'Yes — NRS, Aire, custom-built rigs, whatever you’re running. If it’s sewn fabric and webbing, I can work on it.' },
-      { q: 'Can you resize a frame bag to fit a new frame?', a: 'Usually, yes — bring the frame dimensions or the bag itself and I’ll tell you what’s involved.' },
-      { q: 'How long does frame bag repair take?', a: '3–7 days on most jobs. Bigger rebuilds can run longer — I’ll give you a real date with the quote.' },
-    ],
-    portfolioFilter: (item) => item.category === 'pack_bag_repair' && item.title.toLowerCase().includes('raft'),
-    galleryEmptyCopy: 'Photos from raft frame bag jobs are getting added to the portfolio. Text a photo of your own project and it might be the next one up.',
-  },
   {
     slug: 'strap-webbing-repair',
     priceItemName: 'Strap, webbing & cam-strap repair (3+ per order)',
@@ -371,7 +319,7 @@ export const servicePages: ServicePage[] = [
     ],
     localNote: {
       heading: 'Serving Montrose, Delta & Grand Junction restaurants',
-      body: 'The shop is in Delta, so restaurants and bars in Delta, Montrose and Olathe get free pickup and drop-off. Grand Junction and the rest of the Western Slope are covered by pickup routes for a small route fee, and bigger dining room jobs are scheduled in batches so you’re never short on seats.',
+      body: 'The shop is in Delta, so restaurants and bars in Delta, Montrose and Olathe get free pickup and drop-off. Grand Junction and the rest of the Western Slope are get pickup for a route fee, and bigger dining room jobs are scheduled in batches so you’re never short on seats.',
     },
     faqs: [
       { q: 'Can you match our restaurant’s existing booth color or pattern?', a: 'Within what’s available in commercial vinyl stock — bring a sample from an existing booth and I’ll match it as close as possible.' },
@@ -482,14 +430,13 @@ export const findServicePage = (slug: string): ServicePage | undefined =>
  */
 export const universalServiceLinks: Record<string, string> = {
   'Tipi & Wall Tent Repair': '/services/canvas-tent-repair/',
-  'Raft Frame Bag Rebuilds': '/services/raft-frame-bag-repair/',
-  'Drybag & Dry Sack Patches': '/services/drybag-repair/',
   'UTV & Snowmobile Seat Re-upholstery': '/services/utv-seat-upholstery/',
   'Boat Cushions & Biminis': '/services/boat-seat-cushion-bimini-repair/',
   'RV Awning Modifications': '/custom-builds/',
   'Gym Pad Re-upholstery': '/services/gym-pad-reupholstery/',
   'Firehouse & Wildland Gear': '/services/firehouse-turnout-gear-repair/',
   'Commercial Canvas': '/services/commercial-awning-repair/',
+  'Custom Sun Shades': '/custom-builds/sun-shades/',
 };
 
 /** Shared 4-step process — identical voice/claims across every dynamic service page. */

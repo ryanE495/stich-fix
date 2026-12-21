@@ -2,3 +2,9 @@
 # @astrojs/sitemap emits /sitemap-index.xml — alias the conventional /sitemap.xml
 # to it (200 = rewrite, serves the sitemap content under both URLs).
 /sitemap.xml  /sitemap-index.xml  200
+
+# Gear bag repair is discontinued; send old service pages to the price list.
+/services/raft-frame-bag-repair   /services/  301
+/services/raft-frame-bag-repair/  /services/  301
+/services/drybag-repair           /services/  301
+/services/drybag-repair/          /services/  301

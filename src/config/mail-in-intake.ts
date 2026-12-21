@@ -72,7 +72,7 @@ export const CATEGORIES: Option<CategoryId>[] = [
   { id: 'tent', label: 'Tent or tipi', hint: 'Wall tents, tipis, bell tents, canopy tops.' },
   { id: 'shade', label: 'Sun shade or awning', hint: 'RV awning fabric, shade sails, patio canopies, biminis.' },
   { id: 'seat', label: 'Seat or upholstery', hint: 'ATV, UTV, boat, and snowmobile seats.' },
-  { id: 'other', label: 'Other canvas', hint: 'Tarps, covers, bags, banners, and anything else canvas.' },
+  { id: 'other', label: 'Other canvas', hint: 'Tarps, covers, banners, and anything else canvas.' },
 ];
 
 // ---------------------------------------------------------------------------

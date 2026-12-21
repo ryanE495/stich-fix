@@ -34,7 +34,7 @@ const cardPhoto = (slug: string) => {
 };
 const serviceCardPhotos = {
   outdoor: cardPhoto('canvas-tipi-repair-multi-tear-restoration'),
-  raft: cardPhoto('nrs-raft-bag-zipper-replacement'),
+  raft: cardPhoto('snowmobile-2-seater-seat-full-rebuild-with-multi-panel-pattern-work'),
   commercial: cardPhoto('antique-chair-seat-rebuild-with-new-foam-welt-cord'),
 };
 // "Seats, booths & cushions" cards. Real jobs only; a card with no matching
@@ -106,15 +106,13 @@ const jsonLd = {
         itemListElement: [
           { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Tipi and wall tent repair' } },
           { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Strap and webbing repair' } },
-          { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Drybag repair' } },
           { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Sleeping bag zipper replacement' } },
         ],
       },
       {
         '@type': 'OfferCatalog',
-        name: 'Raft, Boat & Powersports',
+        name: 'Boat & Powersports',
         itemListElement: [
-          { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Raft frame bag repair' } },
           { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'UTV and side-by-side seat re-upholstery' } },
           { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Snowmobile seat re-cover' } },
           { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Boat seat and bimini repair' } },
@@ -193,9 +191,8 @@ const jsonLd = {
         <span>Bar stools</span><span class="sep">✦</span>
         <span>Tipi patches</span><span class="sep">✦</span>
         <span>Wall tents</span><span class="sep">✦</span>
-                <span>Frame bags</span><span class="sep">✦</span>
-        <span>UTV seats</span><span class="sep">✦</span>
-        <span>Dry bags</span><span class="sep">✦</span>
+                <span>UTV seats</span><span class="sep">✦</span>
+        <span>Sun shades</span><span class="sep">✦</span>
         <span>Awnings</span><span class="sep">✦</span>
         <span>Gym pads</span><span class="sep">✦</span>
         <span>Bimini tops</span><span class="sep">✦</span>
@@ -207,9 +204,8 @@ const jsonLd = {
         <span>Bar stools</span><span class="sep">✦</span>
         <span>Tipi patches</span><span class="sep">✦</span>
         <span>Wall tents</span><span class="sep">✦</span>
-                <span>Frame bags</span><span class="sep">✦</span>
-        <span>UTV seats</span><span class="sep">✦</span>
-        <span>Dry bags</span><span class="sep">✦</span>
+                <span>UTV seats</span><span class="sep">✦</span>
+        <span>Sun shades</span><span class="sep">✦</span>
         <span>Awnings</span><span class="sep">✦</span>
         <span>Gym pads</span><span class="sep">✦</span>
         <span>Bimini tops</span><span class="sep">✦</span>
@@ -295,25 +291,25 @@ const jsonLd = {
           <div class="service-media" aria-hidden="true">{serviceCardPhotos.outdoor && <PortfolioPhoto src={serviceCardPhotos.outdoor.src} alt="" sizes="(max-width: 900px) 100vw, (max-width: 1180px) 33vw, 393px" />}</div>
           <div class="service-num">01 / Outdoor &amp; Expedition</div>
           <h3>Outdoor &amp; Expedition Gear</h3>
-          <p>Tipis, wall tents, hot tents, dry bags, tarps, bivys, sleeping bag zippers, and webbing.</p>
+          <p>Tipis, wall tents, hot tents, tarps, bivys, sun shades, sleeping bag zippers, and webbing.</p>
           <div class="service-tags">
             <span class="service-tag">Tipis</span>
                         <span class="service-tag">Zippers</span>
-            <span class="service-tag">Dry bags</span>
             <span class="service-tag">Tarps</span>
+            <span class="service-tag">Sun shades</span>
           </div>
           <span class="service-link">See pricing →</span>
         </a>
         <a class="service-card" href="/services#raft">
           <div class="service-media" aria-hidden="true">{serviceCardPhotos.raft && <PortfolioPhoto src={serviceCardPhotos.raft.src} alt="" sizes="(max-width: 900px) 100vw, (max-width: 1180px) 33vw, 393px" />}</div>
-          <div class="service-num">02 / Raft, Boat &amp; Powersports</div>
-          <h3>Raft, Boat &amp; Powersports</h3>
-          <p>Frame bags, straps, raft patches, dry bags, UTV and snowmobile seats, boat covers, bimini tops.</p>
+          <div class="service-num">02 / Boat &amp; Powersports</div>
+          <h3>Boat &amp; Powersports</h3>
+          <p>UTV and snowmobile seats, boat seats and cushions, boat covers, bimini tops, straps and webbing.</p>
           <div class="service-tags">
-            <span class="service-tag">Frame bags</span>
-            <span class="service-tag">Straps</span>
             <span class="service-tag">UTV seats</span>
+            <span class="service-tag">Snowmobile seats</span>
             <span class="service-tag">Biminis</span>
+            <span class="service-tag">Straps</span>
           </div>
           <span class="service-link">See pricing →</span>
         </a>
@@ -473,12 +469,12 @@ const jsonLd = {
   <!-- WHO -->
   <section class="who" data-screen-label="05 Who">
     <div class="wrap">
-      <h2 data-reveal>Outfitters. Guide companies. Hunters. Raft outfits. Fire departments. Gyms. Churches. Ranches. <em>If you use it hard, I can fix it.</em></h2>
+      <h2 data-reveal>Outfitters. Guide companies. Hunters. Restaurants. Fire departments. Gyms. Churches. Ranches. <em>If you use it hard, I can fix it.</em></h2>
       <div class="who-row" data-reveal style="--reveal-delay: 140ms">
         <div class="who-cell">Outfitters</div>
         <div class="who-cell">Guide Cos.</div>
         <div class="who-cell">Hunters</div>
-        <div class="who-cell">Raft Outfits</div>
+        <div class="who-cell">Restaurants</div>
         <div class="who-cell">Fire Depts.</div>
         <div class="who-cell">Gyms</div>
         <div class="who-cell">Churches</div>
